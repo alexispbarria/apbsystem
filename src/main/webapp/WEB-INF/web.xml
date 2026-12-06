@@ -74,7 +74,7 @@
         <port-number>3306</port-number>
         <database-name>apbapp_bd</database-name>
         <user>root</user>
-        <password>bandera.46</password>
+        <password>welcome</password>
         <property>
             <name>serverTimezone</name>
             <value>America/Santiago</value>

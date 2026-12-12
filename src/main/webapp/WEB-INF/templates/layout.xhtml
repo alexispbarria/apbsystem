@@ -11,15 +11,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title><ui:insert name="title">APB SALES · Panel Principal</ui:insert></title>
 
-    <!-- Favicon vectorial APB Sales Core -->
+    <!-- Aplicar tema guardado (Claro por defecto / Oscuro opcional) antes de pintar -->
+    <script>
+        (function(){try{var t=localStorage.getItem('apb-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+    </script>
+
+    <!-- Favicon vectorial APB Sales -->
     <link rel="icon" type="image/svg+xml" href="#{resource['apb-login:images/apb-logo.svg']}"/>
 
-    <!-- Tipografia futurista opcional con fallback automatico -->
+    <!-- Tipografia legible y moderna (con fallback automatico del sistema) -->
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap"/>
 
-    <!-- Iconos locales + Estilos maestros de aplicacion -->
+    <!-- Iconos locales + Hoja de estilos principal (Light / Dark) -->
     <h:outputStylesheet name="css/primeicons.css" library="omega-layout"/>
     <h:outputStylesheet name="css/apb-app.css" library="apb-app"/>
     <ui:insert name="headExtra"/>
@@ -27,17 +32,15 @@
 
 <h:body styleClass="apb-app-page">
 
-    <!-- Notificaciones globales en cristal oscuro -->
-    <p:growl id="appMessages" showSummary="true" showDetail="true" life="4500" globalOnly="false"/>
+    <!-- Notificaciones globales claras -->
+    <p:growl id="appMessages" showSummary="true" showDetail="true" life="6000" globalOnly="false"/>
 
-    <!-- Fondo futurista sutil -->
-    <div class="apb-app-backdrop" aria-hidden="true">
-        <div class="apb-app-grid-bg"></div>
-    </div>
+    <!-- Fondo limpio adaptable a Modo Claro y Modo Oscuro -->
+    <div class="apb-app-backdrop" aria-hidden="true"></div>
 
     <div class="apb-shell">
 
-        <!-- Topbar fija con menus dropdown diferenciados por rol -->
+        <!-- Barra superior de navegacion -->
         <ui:include src="/WEB-INF/templates/topbar.xhtml"/>
 
         <!-- Banner visible solo cuando un ADMIN previsualiza la vista de Trabajador -->
@@ -47,8 +50,8 @@
             <h:form id="previewBannerForm" styleClass="apb-preview-banner-inner">
                 <span>
                     <i class="pi pi-eye" style="margin-right:8px;"></i>
-                    <strong>Modo vista previa activo:</strong> Estás visualizando el sistema como
-                    <strong>Trabajador</strong> (menús y módulos de Administrador ocultos).
+                    <strong>Modo vista previa activo:</strong> Estás viendo el sistema como
+                    <strong>Trabajador</strong> (los menús de Administrador están ocultos).
                 </span>
                 <p:commandLink action="#{sessionBean.salirVistaSimulada}"
                                ajax="false"
@@ -64,12 +67,12 @@
             <ui:insert name="content"/>
         </main>
 
-        <!-- Footer estructurado -->
+        <!-- Pie de pagina -->
         <ui:include src="/WEB-INF/templates/footer.xhtml"/>
 
     </div>
 
-    <!-- Script interactivo global (dropdowns, movil, validador RUT en vivo) -->
+    <!-- Interactividad global (Light/Dark, pestanas, dropdowns, RUT, escaner) -->
     <h:outputScript name="js/apb-app.js" library="apb-app"/>
     <ui:insert name="scriptsExtra"/>
 </h:body>

@@ -7,29 +7,29 @@
 
     <ui:param name="activePage" value="logs"/>
 
-    <ui:define name="title">APB SALES · Logs de Auditoría (ADMIN)</ui:define>
+    <ui:define name="title">APB SALES · Registro de Auditoría (ADMIN)</ui:define>
 
     <ui:define name="content">
 
         <div class="apb-pos-header">
             <div>
-                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
                     <a href="#{request.contextPath}/view/mailbox/index.hsm"
                        class="apb-cta-secondary"
-                       style="height:34px;padding:0 12px;font-size:0.80rem;">
+                       style="height:40px;padding:0 14px;font-size:0.88rem;">
                         <i class="pi pi-arrow-left"></i>
-                        <span>Dashboard</span>
+                        <span>Volver al Inicio</span>
                     </a>
                     <span class="apb-role-pill apb-role-admin">
                         <i class="pi pi-shield"></i>
                         <span>Exclusivo Administrador</span>
                     </span>
                 </div>
-                <h1 class="apb-hero-title" style="font-size:1.65rem;">
-                    Logs de <span>Auditoría</span>
+                <h1 class="apb-hero-title" style="font-size:1.85rem;">
+                    Registro de <span>Auditoría</span>
                 </h1>
                 <p class="apb-hero-subtitle" style="margin-top:4px;">
-                    Trazabilidad completa de cada acción ejecutada en el sistema y el usuario responsable.
+                    Historial detallado de cada acción realizada en el sistema y el usuario responsable.
                 </p>
             </div>
         </div>
@@ -72,7 +72,7 @@
                     <p:datePicker value="#{auditLogBean.fechaHasta}" pattern="dd/MM/yyyy" placeholder="dd/mm/aaaa"/>
                 </div>
 
-                <div style="display:flex;gap:8px;">
+                <div style="display:flex;gap:10px;">
                     <p:commandButton value="Filtrar"
                                      icon="pi pi-search"
                                      action="#{auditLogBean.buscar}"
@@ -98,44 +98,44 @@
                          paginatorPosition="bottom"
                          emptyMessage="No se encontraron registros de auditoría con los filtros aplicados.">
 
-                <p:column headerText="Fecha y Hora" style="width:145px;">
-                    <span style="font-family:var(--apb-font-mono);font-size:0.78rem;color:var(--apb-text-secondary);">
+                <p:column headerText="Fecha y Hora" style="width:160px;">
+                    <span style="font-family:var(--apb-font-mono);font-size:0.84rem;color:var(--apb-text-secondary);">
                         <h:outputText value="#{log.created}">
                             <f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss"/>
                         </h:outputText>
                     </span>
                 </p:column>
 
-                <p:column headerText="Usuario" style="width:140px;">
-                    <div style="font-weight:600;">@#{log.username}</div>
-                    <span class="apb-mini-tag #{log.rolCodigo eq 'ADMIN' ? 'tag-admin' : 'tag-live'}" style="margin-top:3px;display:inline-block;">
+                <p:column headerText="Usuario" style="width:145px;">
+                    <div style="font-weight:700;">@#{log.username}</div>
+                    <span class="apb-mini-tag #{log.rolCodigo eq 'ADMIN' ? 'tag-admin' : 'tag-live'}" style="margin-top:4px;">
                         #{log.rolCodigo}
                     </span>
                 </p:column>
 
-                <p:column headerText="Módulo" style="width:120px;">
+                <p:column headerText="Módulo" style="width:130px;">
                     <span class="apb-mini-tag #{auditLogBean.getModuloBadgeClass(log.modulo)}">
                         #{log.modulo}
                     </span>
                 </p:column>
 
-                <p:column headerText="Acción" style="width:165px;">
-                    <span style="font-family:var(--apb-font-mono);font-size:0.78rem;color:var(--apb-primary);font-weight:600;">
+                <p:column headerText="Acción" style="width:175px;">
+                    <span class="apb-text-accent" style="font-family:var(--apb-font-mono);font-size:0.84rem;">
                         #{log.accion}
                     </span>
                 </p:column>
 
                 <p:column headerText="Detalle">
-                    <span style="font-size:0.84rem;color:var(--apb-text-primary);">#{log.detalle}</span>
+                    <span style="font-size:0.92rem;color:var(--apb-text-primary);">#{log.detalle}</span>
                 </p:column>
 
-                <p:column headerText="IP" style="width:120px;">
-                    <span style="font-family:var(--apb-font-mono);font-size:0.75rem;color:var(--apb-text-muted);">
+                <p:column headerText="IP" style="width:125px;">
+                    <span class="apb-text-muted" style="font-family:var(--apb-font-mono);font-size:0.82rem;">
                         #{empty log.ipOrigen ? '-' : log.ipOrigen}
                     </span>
                 </p:column>
 
-                <p:column headerText="" style="width:60px;text-align:center;">
+                <p:column headerText="Ver" style="width:70px;text-align:center;">
                     <p:commandButton icon="pi pi-eye"
                                      title="Ver detalle completo"
                                      action="#{auditLogBean.seleccionarLog(log)}"
@@ -154,11 +154,11 @@
                   widgetVar="dlgDetalleLog"
                   modal="true"
                   resizable="false"
-                  width="540"
+                  width="560"
                   appendTo="@(body)">
             <h:form id="detalleLogForm">
                 <h:panelGroup rendered="#{auditLogBean.logSeleccionado ne null}">
-                    <div class="apb-session-dl" style="margin-top:0;margin-bottom:14px;">
+                    <div class="apb-session-dl" style="margin-top:0;margin-bottom:16px;">
                         <div class="apb-session-cell">
                             <span>Usuario Responsable</span>
                             <strong>@#{auditLogBean.logSeleccionado.username} (#{auditLogBean.logSeleccionado.rolCodigo})</strong>
@@ -184,9 +184,9 @@
                         </div>
                     </div>
 
-                    <div class="apb-session-cell" style="margin-bottom:14px;">
+                    <div class="apb-session-cell" style="margin-bottom:16px;">
                         <span>Descripción Completa</span>
-                        <strong style="line-height:1.5;font-weight:500;">#{auditLogBean.logSeleccionado.detalle}</strong>
+                        <strong style="line-height:1.55;font-weight:600;">#{auditLogBean.logSeleccionado.detalle}</strong>
                     </div>
 
                     <div class="apb-session-cell">

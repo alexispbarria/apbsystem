@@ -8,30 +8,30 @@
             <div class="apb-topbar-inner">
 
                 <!-- IZQUIERDA: LOGO Y MARCA -->
-                <a href="#{request.contextPath}/view/mailbox/index.hsm" class="apb-topbar-brand" title="Ir al Dashboard">
+                <a href="#{request.contextPath}/view/mailbox/index.hsm" class="apb-topbar-brand" title="Ir al Inicio">
                     <h:graphicImage library="apb-login"
                                     name="images/apb-logo.svg"
-                                    alt="APB Sales Core"
+                                    alt="APB Sales"
                                     styleClass="apb-topbar-logo"/>
                     <span class="apb-topbar-brand-text">
                         <span class="apb-topbar-title">APB <span>SALES</span></span>
-                        <span class="apb-topbar-sub">CORE v1.0</span>
+                        <span class="apb-topbar-sub">Sistema de Ventas</span>
                     </span>
                 </a>
 
-                <!-- CENTRO: NAVEGACION CON MENUS DROPDOWN SEGUN ROL -->
+                <!-- CENTRO: NAVEGACION CLARA Y DESPEJADA -->
                 <nav class="apb-nav" aria-label="Navegación principal">
 
                     <!-- Inicio / Dashboard -->
                     <div class="apb-nav-item">
                         <a href="#{request.contextPath}/view/mailbox/index.hsm"
                            class="apb-nav-link #{activePage eq 'dashboard' ? 'is-active' : ''}">
-                            <i class="pi pi-th-large"></i>
-                            <span>Dashboard</span>
+                            <i class="pi pi-home"></i>
+                            <span>Inicio</span>
                         </a>
                     </div>
 
-                    <!-- Dropdown Ventas / Operaciones (Visible para ADMIN y TRABAJADOR) -->
+                    <!-- Ventas (agrupa Cajero, Historial y Clientes) -->
                     <div class="apb-nav-item apb-dropdown">
                         <button type="button"
                                 class="apb-nav-trigger apb-dropdown-trigger #{activePage eq 'cajero' or activePage eq 'ventas' or activePage eq 'clientes' ? 'is-active' : ''}"
@@ -43,8 +43,7 @@
 
                         <div class="apb-dropdown-menu" role="menu">
                             <div class="apb-dropdown-header">
-                                <span>Operación Comercial</span>
-                                <span>POS</span>
+                                <span>Operación de Ventas</span>
                             </div>
 
                             <a href="#{request.contextPath}/view/cajero/index.hsm"
@@ -54,11 +53,8 @@
                                     <i class="pi pi-desktop"></i>
                                 </span>
                                 <span class="apb-dropdown-body">
-                                    <span class="apb-dropdown-title-row">
-                                        <span class="apb-dropdown-title">Pantalla de Cajero (POS)</span>
-                                        <span class="apb-mini-tag tag-pos">POS</span>
-                                    </span>
-                                    <span class="apb-dropdown-desc">Caja inicial, escáner de barras y cobro real</span>
+                                    <span class="apb-dropdown-title">Caja y Cobro (Cajero)</span>
+                                    <span class="apb-dropdown-desc">Abrir turno, escanear productos y cobrar</span>
                                 </span>
                             </a>
 
@@ -67,11 +63,8 @@
                                role="menuitem">
                                 <span class="apb-dropdown-icon"><i class="pi pi-ticket"></i></span>
                                 <span class="apb-dropdown-body">
-                                    <span class="apb-dropdown-title-row">
-                                        <span class="apb-dropdown-title">Historial de Ventas</span>
-                                        <span class="apb-mini-tag tag-live">Activo</span>
-                                    </span>
-                                    <span class="apb-dropdown-desc">Folios, detalle de ítems y anulaciones</span>
+                                    <span class="apb-dropdown-title">Historial de Ventas</span>
+                                    <span class="apb-dropdown-desc">Revisar boletas, pagos y detalles</span>
                                 </span>
                             </a>
 
@@ -80,64 +73,23 @@
                                role="menuitem">
                                 <span class="apb-dropdown-icon"><i class="pi pi-users"></i></span>
                                 <span class="apb-dropdown-body">
-                                    <span class="apb-dropdown-title-row">
-                                        <span class="apb-dropdown-title">Clientes</span>
-                                        <span class="apb-mini-tag tag-live">Activo</span>
-                                    </span>
-                                    <span class="apb-dropdown-desc">RUT xxxxxxxx-x y métricas de compra</span>
+                                    <span class="apb-dropdown-title">Clientes</span>
+                                    <span class="apb-dropdown-desc">Registro por RUT y compras acumuladas</span>
                                 </span>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Dropdown Catalogo / Inventario -->
-                    <div class="apb-nav-item apb-dropdown">
-                        <button type="button"
-                                class="apb-nav-trigger apb-dropdown-trigger #{activePage eq 'inventario' ? 'is-active' : ''}"
-                                aria-expanded="false">
+                    <!-- Inventario (acceso directo a 1 clic) -->
+                    <div class="apb-nav-item">
+                        <a href="#{request.contextPath}/view/inventario/index.hsm"
+                           class="apb-nav-link #{activePage eq 'inventario' ? 'is-active' : ''}">
                             <i class="pi pi-box"></i>
                             <span>Inventario</span>
-                            <i class="pi pi-chevron-down apb-chevron"></i>
-                        </button>
-
-                        <div class="apb-dropdown-menu" role="menu">
-                            <div class="apb-dropdown-header">
-                                <span>Productos y Stock</span>
-                                <span>CATÁLOGO</span>
-                            </div>
-
-                            <a href="#{request.contextPath}/view/inventario/index.hsm"
-                               class="apb-dropdown-link"
-                               role="menuitem">
-                                <span class="apb-dropdown-icon"><i class="pi pi-search"></i></span>
-                                <span class="apb-dropdown-body">
-                                    <span class="apb-dropdown-title-row">
-                                        <span class="apb-dropdown-title">Catálogo y Precios</span>
-                                        <span class="apb-mini-tag tag-live">Activo</span>
-                                    </span>
-                                    <span class="apb-dropdown-desc">Consulta de códigos de barra y stock actual</span>
-                                </span>
-                            </a>
-
-                            <h:panelGroup rendered="#{sessionBean.adminView}">
-                                <div class="apb-dropdown-divider"></div>
-                                <a href="#{request.contextPath}/view/inventario/index.hsm"
-                                   class="apb-dropdown-link is-admin-item"
-                                   role="menuitem">
-                                    <span class="apb-dropdown-icon"><i class="pi pi-database"></i></span>
-                                    <span class="apb-dropdown-body">
-                                        <span class="apb-dropdown-title-row">
-                                            <span class="apb-dropdown-title">Administrar Stock y Kardex</span>
-                                            <span class="apb-mini-tag tag-admin">Admin</span>
-                                        </span>
-                                        <span class="apb-dropdown-desc">Altas de productos, categorías y ajustes de stock</span>
-                                    </span>
-                                </a>
-                            </h:panelGroup>
-                        </div>
+                        </a>
                     </div>
 
-                    <!-- Dropdown Administracion (EXCLUSIVO PARA ADMIN) -->
+                    <!-- Administracion (EXCLUSIVO PARA ADMIN) -->
                     <h:panelGroup layout="block" styleClass="apb-nav-item apb-dropdown" rendered="#{sessionBean.adminView}">
                         <button type="button"
                                 class="apb-nav-trigger apb-nav-admin apb-dropdown-trigger #{activePage eq 'logs' or activePage eq 'usuarios' ? 'is-active' : ''}"
@@ -149,20 +101,17 @@
 
                         <div class="apb-dropdown-menu" role="menu">
                             <div class="apb-dropdown-header">
-                                <span>Control Exclusivo</span>
-                                <span class="apb-mini-tag tag-admin">ADMIN</span>
+                                <span>Solo Administrador</span>
+                                <span class="apb-mini-tag tag-admin">Admin</span>
                             </div>
 
                             <a href="#{request.contextPath}/view/admin/usuarios.hsm"
-                               class="apb-dropdown-link is-admin-item is-featured"
+                               class="apb-dropdown-link is-admin-item"
                                role="menuitem">
                                 <span class="apb-dropdown-icon"><i class="pi pi-user-plus"></i></span>
                                 <span class="apb-dropdown-body">
-                                    <span class="apb-dropdown-title-row">
-                                        <span class="apb-dropdown-title">Usuarios y Cargos</span>
-                                        <span class="apb-mini-tag tag-live">Activo</span>
-                                    </span>
-                                    <span class="apb-dropdown-desc">Crear cuentas de trabajadores, roles y claves</span>
+                                    <span class="apb-dropdown-title">Usuarios y Cargos</span>
+                                    <span class="apb-dropdown-desc">Crear cuentas, cambiar roles y claves</span>
                                 </span>
                             </a>
 
@@ -171,11 +120,8 @@
                                role="menuitem">
                                 <span class="apb-dropdown-icon"><i class="pi pi-history"></i></span>
                                 <span class="apb-dropdown-body">
-                                    <span class="apb-dropdown-title-row">
-                                        <span class="apb-dropdown-title">Logs de Auditoría</span>
-                                        <span class="apb-mini-tag tag-live">Activo</span>
-                                    </span>
-                                    <span class="apb-dropdown-desc">Registro de cada acción y usuario ejecutor</span>
+                                    <span class="apb-dropdown-title">Registro de Auditoría</span>
+                                    <span class="apb-dropdown-desc">Ver historial de acciones del sistema</span>
                                 </span>
                             </a>
                         </div>
@@ -183,44 +129,47 @@
 
                 </nav>
 
-                <!-- DERECHA: ACCESO RAPIDO POS + IDENTIFICADOR DE ROL + CUENTA -->
+                <!-- DERECHA: TEMA CLARO/OSCURO + BOTON CAJERO + CUENTA -->
                 <div class="apb-topbar-right">
+
+                    <button type="button"
+                            class="apb-theme-toggle"
+                            aria-pressed="false"
+                            title="Cambiar entre Modo Claro y Modo Oscuro">
+                        <i class="apb-theme-toggle-icon pi pi-moon" aria-hidden="true"></i>
+                        <span class="apb-theme-toggle-text">Modo oscuro</span>
+                    </button>
 
                     <a href="#{request.contextPath}/view/cajero/index.hsm"
                        class="apb-pos-shortcut"
-                       title="Abrir Terminal Cajero">
+                       title="Abrir Pantalla de Cajero">
                         <i class="pi pi-desktop"></i>
-                        <span>Cajero</span>
+                        <span>Ir a Cajero</span>
                     </a>
 
-                    <span class="apb-role-pill apb-topbar-role #{sessionBean.rolBadgeClass}"
-                          title="Tipo de perfil activo">
-                        <i class="#{sessionBean.rolIconClass}"></i>
-                        <span>#{sessionBean.rolEtiqueta}</span>
-                    </span>
-
-                    <!-- Dropdown de cuenta de usuario -->
+                    <!-- Menu de cuenta de usuario -->
                     <div class="apb-nav-item apb-dropdown">
                         <button type="button"
                                 class="apb-user-trigger apb-dropdown-trigger"
-                                aria-expanded="false">
+                                aria-expanded="false"
+                                title="Opciones de cuenta">
                             <span class="apb-avatar #{sessionBean.rolBadgeClass}">#{sessionBean.iniciales}</span>
                             <span class="apb-user-meta">
                                 <span class="apb-user-name">#{sessionBean.primerNombre}</span>
-                                <span class="apb-user-handle">@#{sessionBean.username}</span>
+                                <span class="apb-user-handle">#{sessionBean.rolEtiqueta}</span>
                             </span>
-                            <i class="pi pi-chevron-down apb-chevron" style="margin-right:2px;"></i>
+                            <i class="pi pi-chevron-down apb-chevron"></i>
                         </button>
 
                         <div class="apb-dropdown-menu apb-dropdown-right" role="menu">
                             <div class="apb-user-card-head">
-                                <strong style="font-size:0.9rem;">#{sessionBean.nombreMostrar}</strong>
-                                <span style="font-size:0.75rem;color:var(--apb-text-secondary);">
+                                <strong style="font-size:0.98rem;">#{sessionBean.nombreMostrar}</strong>
+                                <span style="font-size:0.84rem;color:var(--apb-text-secondary);">
                                     #{empty sessionBean.email ? '@' : ''}#{empty sessionBean.email ? sessionBean.username : sessionBean.email}
                                 </span>
-                                <span class="apb-role-pill #{sessionBean.rolBadgeClass}" style="align-self:flex-start;margin-top:2px;">
+                                <span class="apb-role-pill #{sessionBean.rolBadgeClass}" style="align-self:flex-start;margin-top:4px;">
                                     <i class="#{sessionBean.rolIconClass}"></i>
-                                    <span>#{sessionBean.rolEtiqueta} (#{sessionBean.rolCodigo})</span>
+                                    <span>#{sessionBean.rolEtiqueta}</span>
                                 </span>
                             </div>
 
@@ -233,10 +182,10 @@
                                     </span>
                                     <span class="apb-dropdown-body">
                                         <span class="apb-dropdown-title">
-                                            #{sessionBean.vistaTrabajadorSimulada ? 'Volver a vista Admin' : 'Simular vista Trabajador'}
+                                            #{sessionBean.vistaTrabajadorSimulada ? 'Volver a vista Admin' : 'Ver como Trabajador'}
                                         </span>
                                         <span class="apb-dropdown-desc">
-                                            #{sessionBean.vistaTrabajadorSimulada ? 'Restaurar menús administrativos' : 'Probar vista operativa del trabajador'}
+                                            #{sessionBean.vistaTrabajadorSimulada ? 'Mostrar nuevamente opciones de Admin' : 'Probar vista simplificada del cajero'}
                                         </span>
                                     </span>
                                 </p:commandLink>
@@ -251,7 +200,7 @@
                                 </span>
                                 <span class="apb-dropdown-body">
                                     <span class="apb-dropdown-title">Cerrar Sesión</span>
-                                    <span class="apb-dropdown-desc">Finalizar sesión de forma segura</span>
+                                    <span class="apb-dropdown-desc">Salir del sistema de forma segura</span>
                                 </span>
                             </p:commandLink>
                         </div>
@@ -261,7 +210,7 @@
                             id="apbMobileToggle"
                             class="apb-mobile-toggle"
                             aria-expanded="false"
-                            aria-label="Abrir menú">
+                            aria-label="Abrir menú de navegación">
                         <i class="pi pi-bars"></i>
                     </button>
                 </div>
@@ -271,23 +220,26 @@
 
         <!-- Menu movil -->
         <div id="apbMobileNav" class="apb-mobile-nav">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
                 <span class="apb-role-pill #{sessionBean.rolBadgeClass}">
                     <i class="#{sessionBean.rolIconClass}"></i>
-                    <span>#{sessionBean.rolEtiqueta}</span>
+                    <span>#{sessionBean.rolEtiqueta} · #{sessionBean.primerNombre}</span>
                 </span>
-                <span style="font-size:0.78rem;color:var(--apb-text-secondary);">#{sessionBean.nombreMostrar}</span>
+                <button type="button" class="apb-theme-toggle" aria-pressed="false">
+                    <i class="apb-theme-toggle-icon pi pi-moon" aria-hidden="true"></i>
+                    <span class="apb-theme-toggle-text">Modo oscuro</span>
+                </button>
             </div>
 
-            <div class="apb-mobile-group-title">Operación</div>
+            <div class="apb-mobile-group-title">Menú Principal</div>
             <div class="apb-mobile-links">
                 <a href="#{request.contextPath}/view/mailbox/index.hsm" class="apb-dropdown-link">
-                    <span class="apb-dropdown-icon"><i class="pi pi-th-large"></i></span>
-                    <span class="apb-dropdown-title">Dashboard</span>
+                    <span class="apb-dropdown-icon"><i class="pi pi-home"></i></span>
+                    <span class="apb-dropdown-title">Inicio y Gráficos</span>
                 </a>
                 <a href="#{request.contextPath}/view/cajero/index.hsm" class="apb-dropdown-link is-featured">
                     <span class="apb-dropdown-icon"><i class="pi pi-desktop"></i></span>
-                    <span class="apb-dropdown-title">Pantalla de Cajero (POS)</span>
+                    <span class="apb-dropdown-title">Caja y Cobro (Cajero)</span>
                 </a>
                 <a href="#{request.contextPath}/view/ventas/index.hsm" class="apb-dropdown-link">
                     <span class="apb-dropdown-icon"><i class="pi pi-ticket"></i></span>
@@ -308,11 +260,11 @@
                 <div class="apb-mobile-links">
                     <a href="#{request.contextPath}/view/admin/usuarios.hsm" class="apb-dropdown-link is-admin-item">
                         <span class="apb-dropdown-icon"><i class="pi pi-user-plus"></i></span>
-                        <span class="apb-dropdown-title">Usuarios y Cargos (Admin)</span>
+                        <span class="apb-dropdown-title">Usuarios y Cargos</span>
                     </a>
                     <a href="#{request.contextPath}/view/admin/logs.hsm" class="apb-dropdown-link is-admin-item">
                         <span class="apb-dropdown-icon"><i class="pi pi-history"></i></span>
-                        <span class="apb-dropdown-title">Logs de Auditoría (Admin)</span>
+                        <span class="apb-dropdown-title">Registro de Auditoría</span>
                     </a>
                 </div>
             </h:panelGroup>

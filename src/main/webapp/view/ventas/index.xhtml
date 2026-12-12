@@ -13,23 +13,23 @@
 
         <div class="apb-pos-header">
             <div>
-                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
                     <a href="#{request.contextPath}/view/mailbox/index.hsm"
                        class="apb-cta-secondary"
-                       style="height:34px;padding:0 12px;font-size:0.80rem;">
+                       style="height:40px;padding:0 14px;font-size:0.88rem;">
                         <i class="pi pi-arrow-left"></i>
-                        <span>Dashboard</span>
+                        <span>Volver al Inicio</span>
                     </a>
                     <span class="apb-mini-tag tag-live">
-                        #{sessionBean.adminView ? 'Vista Global (ADMIN)' : 'Mis Ventas'}
+                        #{sessionBean.adminView ? 'Vista Global (Administrador)' : 'Mis Ventas'}
                     </span>
                 </div>
-                <h1 class="apb-hero-title" style="font-size:1.65rem;">
+                <h1 class="apb-hero-title" style="font-size:1.85rem;">
                     Historial de <span>Ventas</span>
                 </h1>
             </div>
 
-            <a href="#{request.contextPath}/view/cajero/index.hsm" class="apb-cta-primary" style="height:42px;">
+            <a href="#{request.contextPath}/view/cajero/index.hsm" class="apb-cta-primary" style="height:46px;">
                 <i class="pi pi-desktop"></i>
                 <span>Ir a Cajero</span>
             </a>
@@ -39,12 +39,12 @@
 
             <div class="apb-filter-bar">
                 <div class="apb-field-col">
-                    <label>Folio</label>
+                    <label>Número de Folio</label>
                     <p:inputText value="#{ventaHistorialBean.filtroFolio}" placeholder="Ej: VTA-2026..."/>
                 </div>
 
                 <div class="apb-field-col">
-                    <label>Método de pago</label>
+                    <label>Medio de pago</label>
                     <p:selectOneMenu value="#{ventaHistorialBean.filtroMetodoPago}">
                         <f:selectItem itemLabel="Todos" itemValue="TODOS"/>
                         <f:selectItem itemLabel="Efectivo" itemValue="EFECTIVO"/>
@@ -63,7 +63,7 @@
                     </p:selectOneMenu>
                 </div>
 
-                <div style="display:flex;gap:8px;">
+                <div style="display:flex;gap:10px;">
                     <p:commandButton value="Buscar"
                                      icon="pi pi-search"
                                      action="#{ventaHistorialBean.buscar}"
@@ -72,7 +72,7 @@
                                      styleClass="apb-pf-btn"
                                      style="flex:1;"/>
                     <p:commandButton icon="pi pi-refresh"
-                                     title="Limpiar"
+                                     title="Limpiar filtros"
                                      action="#{ventaHistorialBean.limpiarFiltros}"
                                      process="@this"
                                      update="@form"
@@ -80,9 +80,9 @@
                 </div>
             </div>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:0.84rem;color:var(--apb-text-secondary);flex-wrap:wrap;gap:10px;">
-                <span>Ventas completadas en listado: <strong>#{ventaHistorialBean.cantidadCompletadasListado}</strong></span>
-                <span>Total acumulado: <strong style="color:#34d399;font-size:1rem;">#{ventaHistorialBean.formatoCLP(ventaHistorialBean.montoCompletadasListado)}</strong></span>
+            <div class="apb-summary-bar">
+                <span>Ventas completadas en el listado: <strong>#{ventaHistorialBean.cantidadCompletadasListado}</strong></span>
+                <span>Total acumulado: <strong class="apb-text-money" style="font-size:1.18rem;">#{ventaHistorialBean.formatoCLP(ventaHistorialBean.montoCompletadasListado)}</strong></span>
             </div>
 
             <p:dataTable id="tablaVentas"
@@ -93,47 +93,47 @@
                          paginatorPosition="bottom"
                          emptyMessage="No hay ventas registradas para los filtros seleccionados.">
 
-                <p:column headerText="Folio" style="width:190px;">
-                    <span style="font-family:var(--apb-font-mono);color:var(--apb-primary);font-weight:600;font-size:0.80rem;">
+                <p:column headerText="Folio" style="width:205px;">
+                    <span class="apb-text-accent" style="font-family:var(--apb-font-mono);font-size:0.86rem;">
                         #{v.folio}
                     </span>
                 </p:column>
 
-                <p:column headerText="Fecha" style="width:140px;">
-                    <span style="font-family:var(--apb-font-mono);font-size:0.78rem;color:var(--apb-text-secondary);">
+                <p:column headerText="Fecha" style="width:155px;">
+                    <span style="font-family:var(--apb-font-mono);font-size:0.86rem;color:var(--apb-text-secondary);">
                         <h:outputText value="#{v.created}">
                             <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
                         </h:outputText>
                     </span>
                 </p:column>
 
-                <p:column headerText="Vendedor" style="width:130px;">
+                <p:column headerText="Vendedor" style="width:135px;">
                     <span>@#{v.usuario ne null ? v.usuario.username : '-'}</span>
                 </p:column>
 
                 <p:column headerText="Cliente">
-                    <span>#{v.cliente ne null ? v.cliente.nombreCompleto : 'Consumidor Final'}</span>
-                    <div style="font-family:var(--apb-font-mono);font-size:0.72rem;color:var(--apb-text-muted);">
+                    <div style="font-weight:600;">#{v.cliente ne null ? v.cliente.nombreCompleto : 'Consumidor Final'}</div>
+                    <div class="apb-text-muted" style="font-family:var(--apb-font-mono);font-size:0.80rem;">
                         #{v.cliente ne null ? v.cliente.rut : ''}
                     </div>
                 </p:column>
 
-                <p:column headerText="Pago" style="width:125px;">
+                <p:column headerText="Medio de Pago" style="width:140px;">
                     <span class="apb-mini-tag tag-pos">#{v.metodoPago}</span>
                 </p:column>
 
-                <p:column headerText="Total" style="width:120px;text-align:right;">
-                    <strong style="color:var(--apb-text-primary);">#{ventaHistorialBean.formatoCLP(v.total)}</strong>
+                <p:column headerText="Total" style="width:130px;text-align:right;">
+                    <strong style="font-size:1rem;">#{ventaHistorialBean.formatoCLP(v.total)}</strong>
                 </p:column>
 
-                <p:column headerText="Estado" style="width:115px;text-align:center;">
-                    <span class="apb-mini-tag #{v.estado eq 'COMPLETADA' ? 'tag-live' : 'tag-admin'}">
+                <p:column headerText="Estado" style="width:130px;text-align:center;">
+                    <span class="apb-mini-tag #{v.estado eq 'COMPLETADA' ? 'tag-live' : 'tag-danger'}">
                         #{v.estado}
                     </span>
                 </p:column>
 
-                <p:column headerText="Acciones" style="width:120px;text-align:center;">
-                    <div style="display:inline-flex;gap:6px;">
+                <p:column headerText="Acciones" style="width:130px;text-align:center;">
+                    <div style="display:inline-flex;gap:8px;">
                         <p:commandButton icon="pi pi-eye"
                                          title="Ver productos vendidos"
                                          action="#{ventaHistorialBean.verDetalle(v.id)}"
@@ -162,18 +162,18 @@
                   widgetVar="dlgDetalleVenta"
                   modal="true"
                   resizable="false"
-                  width="600"
+                  width="640"
                   appendTo="@(body)">
             <h:form id="detalleVentaForm">
                 <h:panelGroup rendered="#{ventaHistorialBean.ventaDetalle ne null}">
-                    <div class="apb-session-dl" style="margin-top:0;margin-bottom:14px;">
+                    <div class="apb-session-dl" style="margin-top:0;margin-bottom:18px;">
                         <div class="apb-session-cell">
                             <span>Folio</span>
                             <strong>#{ventaHistorialBean.ventaDetalle.folio}</strong>
                         </div>
                         <div class="apb-session-cell">
-                            <span>Total / Método</span>
-                            <strong style="color:var(--apb-primary);">
+                            <span>Total / Medio de pago</span>
+                            <strong class="apb-text-accent">
                                 #{ventaHistorialBean.formatoCLP(ventaHistorialBean.ventaDetalle.total)} (#{ventaHistorialBean.ventaDetalle.metodoPago})
                             </strong>
                         </div>
@@ -182,18 +182,18 @@
                     <p:dataTable value="#{ventaHistorialBean.ventaDetalle.detalles}" var="det">
                         <p:column headerText="Producto">
                             <strong>#{det.productoNombre}</strong>
-                            <div style="font-family:var(--apb-font-mono);font-size:0.72rem;color:var(--apb-text-muted);">
+                            <div class="apb-text-muted" style="font-family:var(--apb-font-mono);font-size:0.80rem;">
                                 #{det.codigoBarra}
                             </div>
                         </p:column>
-                        <p:column headerText="Cant." style="width:70px;text-align:center;">
+                        <p:column headerText="Cant." style="width:75px;text-align:center;">
                             <strong>#{det.cantidad}</strong>
                         </p:column>
-                        <p:column headerText="Unit." style="width:100px;text-align:right;">
+                        <p:column headerText="Unit." style="width:110px;text-align:right;">
                             #{ventaHistorialBean.formatoCLP(det.precioUnitario)}
                         </p:column>
-                        <p:column headerText="Subtotal" style="width:110px;text-align:right;">
-                            <strong style="color:var(--apb-primary);">#{ventaHistorialBean.formatoCLP(det.subtotal)}</strong>
+                        <p:column headerText="Subtotal" style="width:120px;text-align:right;">
+                            <strong class="apb-text-accent">#{ventaHistorialBean.formatoCLP(det.subtotal)}</strong>
                         </p:column>
                     </p:dataTable>
                 </h:panelGroup>
@@ -205,22 +205,22 @@
                   widgetVar="dlgAnularVenta"
                   modal="true"
                   resizable="false"
-                  width="460"
+                  width="480"
                   rendered="#{sessionBean.adminView}"
                   appendTo="@(body)">
             <h:form id="anularVentaForm">
                 <h:panelGroup rendered="#{ventaHistorialBean.ventaPorAnular ne null}">
-                    <p style="margin-top:0;font-size:0.86rem;color:var(--apb-text-secondary);">
+                    <p style="margin-top:0;font-size:0.95rem;color:var(--apb-text-secondary);line-height:1.55;">
                         Se anulará la venta <strong>#{ventaHistorialBean.ventaPorAnular.folio}</strong> por
                         <strong>#{ventaHistorialBean.formatoCLP(ventaHistorialBean.ventaPorAnular.total)}</strong>.
-                        Las unidades vendidas se devolverán automáticamente al inventario y quedará registro en auditoría.
+                        Las unidades vendidas se devolverán automáticamente al inventario.
                     </p>
-                    <div class="apb-field-col" style="margin-bottom:16px;">
+                    <div class="apb-field-col" style="margin-bottom:20px;">
                         <label>Motivo de anulación</label>
                         <p:inputText value="#{ventaHistorialBean.motivoAnulacion}" placeholder="Ej: Error de digitación / devolución cliente"/>
                     </div>
-                    <div style="display:flex;justify-content:flex-end;gap:10px;">
-                        <button type="button" class="apb-cta-secondary" style="height:42px;" onclick="PF('dlgAnularVenta').hide();">Cancelar</button>
+                    <div style="display:flex;justify-content:flex-end;gap:12px;">
+                        <button type="button" class="apb-cta-secondary" style="height:46px;" onclick="PF('dlgAnularVenta').hide();">Cancelar</button>
                         <p:commandButton value="Confirmar Anulación"
                                          icon="pi pi-ban"
                                          action="#{ventaHistorialBean.confirmarAnulacion}"

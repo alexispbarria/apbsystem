@@ -1,6 +1,8 @@
 /**
- * APB SALES CORE - Interactividad global
+ * APB SALES · Interactividad global v2.0
  * ============================================================================
+ * - Selector de tema Modo Claro / Modo Oscuro (persistido en localStorage)
+ * - Pestanas accesibles en frontend (sin perder estado)
  * - Menus dropdown desde Topbar (clic, teclado ESC y cierre exterior)
  * - Drawer movil
  * - Formateador y validador en vivo de RUT (convencion xxxxxxxx-x)
@@ -9,6 +11,7 @@
 (function () {
     'use strict';
 
+    var THEME_STORAGE_KEY = 'apb-theme';
     var qrScannerInstance = null;
     var scannerRunning = false;
     var lastScanText = '';
@@ -17,10 +20,178 @@
     var ApbApp = {
 
         init: function () {
+            this.initTheme();
+            this.initGrowlCleaner();
+            this.initTabs();
             this.initDropdowns();
             this.initMobileNav();
             this.initRutInputs();
             this.initBarcodeShortcuts();
+        },
+
+        /* ==================================================================
+           LIMPIADOR DE MENSAJES DUPLICADOS EN GROWL (summary === detail)
+           ================================================================== */
+        initGrowlCleaner: function () {
+            var cleanContainer = function (root) {
+                if (!root || !root.querySelectorAll) {
+                    return;
+                }
+                var msgs = root.querySelectorAll('.ui-growl-message');
+                for (var i = 0; i < msgs.length; i++) {
+                    var title = msgs[i].querySelector('.ui-growl-title');
+                    var para = msgs[i].querySelector('p');
+                    if (title && para) {
+                        var t = (title.textContent || '').trim();
+                        var d = (para.textContent || '').trim();
+                        if (!d || d === t) {
+                            para.style.display = 'none';
+                        }
+                    }
+                }
+            };
+
+            var observed = [];
+            var attach = function (el) {
+                if (!el || observed.indexOf(el) !== -1) {
+                    return;
+                }
+                observed.push(el);
+                cleanContainer(el);
+                if (typeof window.MutationObserver !== 'undefined') {
+                    var obs = new window.MutationObserver(function () {
+                        cleanContainer(el);
+                    });
+                    obs.observe(el, { childList: true, subtree: true });
+                }
+            };
+
+            var existing = document.querySelectorAll('.ui-growl');
+            for (var i = 0; i < existing.length; i++) {
+                attach(existing[i]);
+            }
+
+            if (typeof window.MutationObserver !== 'undefined' && document.body) {
+                var bodyObs = new window.MutationObserver(function (mutations) {
+                    for (var m = 0; m < mutations.length; m++) {
+                        var added = mutations[m].addedNodes;
+                        for (var n = 0; n < added.length; n++) {
+                            var node = added[n];
+                            if (node && node.nodeType === 1) {
+                                if (node.classList && node.classList.contains('ui-growl')) {
+                                    attach(node);
+                                } else if (node.querySelectorAll) {
+                                    var nested = node.querySelectorAll('.ui-growl');
+                                    for (var k = 0; k < nested.length; k++) {
+                                        attach(nested[k]);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+                bodyObs.observe(document.body, { childList: true });
+            }
+        },
+
+        /* ==================================================================
+           MODO CLARO / MODO OSCURO
+           ================================================================== */
+        getTheme: function () {
+            var attr = document.documentElement.getAttribute('data-theme');
+            if (attr === 'dark' || attr === 'light') {
+                return attr;
+            }
+            try {
+                return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+            } catch (e) {
+                return 'light';
+            }
+        },
+
+        applyTheme: function (theme, persist) {
+            var resolved = theme === 'dark' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', resolved);
+            if (persist !== false) {
+                try {
+                    localStorage.setItem(THEME_STORAGE_KEY, resolved);
+                } catch (e) {
+                    // Ignorar si almacenamiento local no esta disponible
+                }
+            }
+            this.syncThemeButtons(resolved);
+            try {
+                window.dispatchEvent(new CustomEvent('apb:themechange', { detail: { theme: resolved } }));
+            } catch (e) {
+                // Compatibilidad basica
+            }
+        },
+
+        toggleTheme: function () {
+            var next = this.getTheme() === 'dark' ? 'light' : 'dark';
+            this.applyTheme(next, true);
+        },
+
+        syncThemeButtons: function (theme) {
+            var isDark = theme === 'dark';
+            var buttons = document.querySelectorAll('.apb-theme-toggle');
+            for (var i = 0; i < buttons.length; i++) {
+                var btn = buttons[i];
+                btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                btn.setAttribute('title', isDark ? 'Cambiar a Modo Claro' : 'Cambiar a Modo Oscuro');
+                var icon = btn.querySelector('.apb-theme-toggle-icon');
+                var text = btn.querySelector('.apb-theme-toggle-text');
+                if (icon) {
+                    icon.className = 'apb-theme-toggle-icon pi ' + (isDark ? 'pi-sun' : 'pi-moon');
+                }
+                if (text) {
+                    text.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
+                }
+            }
+        },
+
+        initTheme: function () {
+            var self = this;
+            this.syncThemeButtons(this.getTheme());
+
+            document.addEventListener('click', function (e) {
+                var btn = e.target.closest('.apb-theme-toggle');
+                if (btn) {
+                    e.preventDefault();
+                    self.toggleTheme();
+                }
+            });
+        },
+
+        /* ==================================================================
+           PESTANAS ACCESIBLES EN FRONTEND (data-apb-tabs)
+           ================================================================== */
+        initTabs: function () {
+            document.addEventListener('click', function (e) {
+                var btn = e.target.closest('[data-apb-tab-target]');
+                if (!btn) {
+                    return;
+                }
+                e.preventDefault();
+                var group = btn.getAttribute('data-apb-tab-group');
+                var targetId = btn.getAttribute('data-apb-tab-target');
+                if (!group || !targetId) {
+                    return;
+                }
+
+                var groupBtns = document.querySelectorAll('[data-apb-tab-group="' + group + '"][data-apb-tab-target]');
+                for (var i = 0; i < groupBtns.length; i++) {
+                    var isCurrent = groupBtns[i] === btn;
+                    groupBtns[i].classList.toggle('is-active', isCurrent);
+                    groupBtns[i].setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+                }
+
+                var panels = document.querySelectorAll('[data-apb-tab-panel="' + group + '"]');
+                for (var j = 0; j < panels.length; j++) {
+                    var show = panels[j].id === targetId;
+                    panels[j].hidden = !show;
+                }
+            });
         },
 
         /* ==================================================================
@@ -145,7 +316,7 @@
 
                 if (!formatted) {
                     badge.className = 'apb-rut-live-badge';
-                    badge.innerHTML = '<i class="pi pi-info-circle"></i><span>Convención: xxxxxxxx-x (sin puntos)</span>';
+                    badge.innerHTML = '<i class="pi pi-info-circle"></i><span>Formato: xxxxxxxx-x (sin puntos)</span>';
                 } else if (self.validateRutModulo11(formatted)) {
                     badge.className = 'apb-rut-live-badge is-valid';
                     badge.innerHTML = '<i class="pi pi-check-circle"></i><span>RUT válido (' + formatted + ')</span>';
@@ -242,7 +413,7 @@
             }
 
             if (statusEl) {
-                statusEl.textContent = 'Iniciando cámara para lectura de códigos de barras (EAN-13, Code-128, QR)...';
+                statusEl.textContent = 'Iniciando cámara para lectura de códigos de barras...';
             }
 
             try {
@@ -276,7 +447,7 @@
                         }
                     },
                     function () {
-                        // Frame sin lectura, se ignora silenciosamente
+                        // Frame sin lectura
                     }
                 ).then(function () {
                     scannerRunning = true;

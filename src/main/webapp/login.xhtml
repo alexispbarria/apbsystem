@@ -6,15 +6,11 @@
       xmlns:ui="jakarta.faces.facelets"
       lang="es">
 
-<!-- =========================================================================
-     CONFIGURACION RAPIDA DE MAQUETA (EDITA ESTOS TEXTOS EN UN SOLO LUGAR)
-     ========================================================================= -->
 <ui:param name="brandName" value="APB"/>
 <ui:param name="brandHighlight" value="SALES"/>
-<ui:param name="brandTagline" value="SALES CORE · PLATAFORMA COMERCIAL"/>
-<ui:param name="brandVersion" value="MAQUETA v1.0"/>
-<ui:param name="brandDescription" value="Ecosistema inteligente para control de ventas, inventario y seguimiento comercial en tiempo real."/>
-<ui:param name="companyFooter" value="© 2026 APB Sales Core · Acceso Corporativo Restringido"/>
+<ui:param name="brandTagline" value="Sistema de Ventas e Inventario"/>
+<ui:param name="brandDescription" value="Gestione sus ventas, caja diaria, productos y clientes desde un entorno claro, ordenado y fácil de usar."/>
+<ui:param name="companyFooter" value="© 2026 APB Sales · Portal de Acceso Corporativo"/>
 
 <f:metadata>
     <f:viewAction action="#{loginBean.showMessage}"/>
@@ -25,91 +21,90 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>#{brandName} #{brandHighlight} · Iniciar Sesión</title>
 
-    <!-- Favicon vectorial con el logotipo inventado -->
+    <!-- Aplicar tema guardado (Claro por defecto / Oscuro opcional) antes de pintar -->
+    <script>
+        (function(){try{var t=localStorage.getItem('apb-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+    </script>
+
     <link rel="icon" type="image/svg+xml" href="#{resource['apb-login:images/apb-logo.svg']}"/>
 
-    <!-- Tipografia futurista opcional (con fallback automatico si no hay internet) -->
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap"/>
 
-    <!-- Iconos locales de PrimeIcons + Hoja de estilos futurista modular -->
     <h:outputStylesheet name="css/primeicons.css" library="omega-layout"/>
     <h:outputStylesheet name="css/login-futuristic.css" library="apb-login"/>
 </h:head>
 
 <h:body styleClass="apb-login-page">
 
-    <!-- Notificaciones flotantes estilizadas en cristal oscuro -->
-    <p:growl id="mensajes" showSummary="true" showDetail="true" life="4500" globalOnly="false"/>
+    <!-- Notificaciones claras -->
+    <p:growl id="mensajes" showSummary="true" showDetail="true" life="6000" globalOnly="false"/>
 
-    <!-- Escena de fondo futurista (cambia data-particles="false" para desactivar la red animada) -->
-    <div id="apbScene" class="apb-scene" data-particles="true" aria-hidden="true">
-        <div class="apb-top-beam"></div>
-        <div class="apb-cyber-grid"></div>
-        <div class="apb-orb apb-orb-1"></div>
-        <div class="apb-orb apb-orb-2"></div>
-        <div class="apb-orb apb-orb-3"></div>
-        <canvas id="apb-particles-canvas"></canvas>
+    <!-- Fondo limpio y sereno -->
+    <div class="apb-login-backdrop" aria-hidden="true"></div>
+
+    <!-- Barra superior discreta con selector Claro / Oscuro -->
+    <div class="apb-login-topbar">
+        <button type="button"
+                class="apb-login-theme-btn"
+                aria-pressed="false"
+                title="Cambiar entre Modo Claro y Modo Oscuro">
+            <i class="apb-login-theme-icon pi pi-moon" aria-hidden="true"></i>
+            <span class="apb-login-theme-text">Modo oscuro</span>
+        </button>
     </div>
 
-    <!-- Contenedor principal -->
     <main class="apb-auth-wrapper">
 
-        <!-- Agrega la clase "apb-compact-mode" aqui si prefieres una caja de 1 columna -->
-        <section id="apbAuthCard" class="apb-auth-card" aria-label="Portal de autenticación">
+        <section id="apbAuthCard" class="apb-auth-card" aria-label="Portal de inicio de sesión">
 
-            <!-- =============================================================
-                 PANEL IZQUIERDO: MARCA Y MODULOS DEL SISTEMA DE VENTAS
-                 ============================================================= -->
+            <!-- PANEL IZQUIERDO: IDENTIDAD Y GUIA SIMPLE -->
             <aside class="apb-brand-panel">
-
-                <!-- Indicador de estado -->
-                <div class="apb-status-pill">
-                    <span class="apb-status-dot"></span>
-                    <span>Sistema Activo · #{brandVersion}</span>
-                </div>
-
-                <!-- Identidad visual + Logo inventado -->
-                <div class="apb-brand-hero">
-                    <div class="apb-logo-lockup">
-                        <div class="apb-logo-stage">
-                            <span class="apb-logo-ring" aria-hidden="true"></span>
-                            <h:graphicImage library="apb-login"
-                                            name="images/apb-logo.svg"
-                                            alt="Logotipo #{brandName} #{brandHighlight}"
-                                            styleClass="apb-logo-img"/>
-                        </div>
-                        <div class="apb-brand-titles">
-                            <h1 class="apb-brand-name">
-                                #{brandName} <span class="apb-brand-accent">#{brandHighlight}</span>
-                            </h1>
-                            <span class="apb-brand-sub">#{brandTagline}</span>
-                        </div>
+                <div>
+                    <div class="apb-status-pill">
+                        <span class="apb-status-dot"></span>
+                        <span>Sistema en línea · Acceso seguro</span>
                     </div>
 
-                    <p class="apb-brand-description">#{brandDescription}</p>
+                    <div class="apb-brand-hero">
+                        <div class="apb-logo-lockup">
+                            <div class="apb-logo-stage">
+                                <h:graphicImage library="apb-login"
+                                                name="images/apb-logo.svg"
+                                                alt="Logotipo #{brandName} #{brandHighlight}"
+                                                styleClass="apb-logo-img"/>
+                            </div>
+                            <div class="apb-brand-titles">
+                                <h1 class="apb-brand-name">
+                                    #{brandName} <span class="apb-brand-accent">#{brandHighlight}</span>
+                                </h1>
+                                <span class="apb-brand-sub">#{brandTagline}</span>
+                            </div>
+                        </div>
+
+                        <p class="apb-brand-description">#{brandDescription}</p>
+                    </div>
                 </div>
 
-                <!-- Destacados editables de la maqueta comercial -->
                 <div class="apb-feature-list">
                     <div class="apb-feature-item">
                         <div class="apb-feature-icon" aria-hidden="true">
-                            <i class="pi pi-chart-line"></i>
+                            <i class="pi pi-desktop"></i>
                         </div>
                         <div class="apb-feature-text">
-                            <strong>Control Comercial Inteligente</strong>
-                            <span>Punto de venta, cotizaciones y trazabilidad en vivo.</span>
+                            <strong>Caja y Cobro Sencillo</strong>
+                            <span>Registre ventas con código de barras o buscando por nombre.</span>
                         </div>
                     </div>
 
                     <div class="apb-feature-item">
                         <div class="apb-feature-icon" aria-hidden="true">
-                            <i class="pi pi-box"></i>
+                            <i class="pi pi-chart-bar"></i>
                         </div>
                         <div class="apb-feature-text">
-                            <strong>Inventario y Flujo Operativo</strong>
-                            <span>Sincronización centralizada por sucursal y vendedor.</span>
+                            <strong>Resumen Visual al Instante</strong>
+                            <span>Consulte sus ventas del día y alertas de stock con gráficos claros.</span>
                         </div>
                     </div>
 
@@ -118,25 +113,22 @@
                             <i class="pi pi-shield"></i>
                         </div>
                         <div class="apb-feature-text">
-                            <strong>Acceso Corporativo Administrado</strong>
-                            <span>Cuentas y permisos gestionados desde el panel interno.</span>
+                            <strong>Control y Seguridad</strong>
+                            <span>Cada usuario ingresa con su clave personal asignada.</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pie tecnico del panel -->
                 <div class="apb-brand-footer">
-                    <span>ENV // SALES-CORE</span>
-                    <span>SESIÓN CIFRADA</span>
+                    <span>APB Sales v2.0</span>
+                    <span>Conexión protegida</span>
                 </div>
             </aside>
 
-            <!-- =============================================================
-                 PANEL DERECHO: CAJA INTERACTIVA (LOGIN / RECUPERACION)
-                 ============================================================= -->
+            <!-- PANEL DERECHO: FORMULARIO AMPLIO Y LEGIBLE -->
             <div class="apb-form-panel">
 
-                <!-- Encabezado compacto visible en dispositivos moviles -->
+                <!-- Encabezado visible en pantallas pequenas -->
                 <div class="apb-mobile-brand">
                     <h:graphicImage library="apb-login"
                                     name="images/apb-logo.svg"
@@ -149,59 +141,54 @@
                     </div>
                 </div>
 
-                <!-- Barra de estado de la vista actual -->
+                <!-- Indicador de vista actual -->
                 <div class="apb-mode-bar">
                     <span class="apb-mode-chip">
                         <i id="apbModeChipIcon" class="pi pi-lock"></i>
-                        <span id="apbModeChipText">Acceso Seguro</span>
+                        <span id="apbModeChipText">Iniciar Sesión</span>
                     </span>
                     <span class="apb-security-tag">
                         <i class="pi pi-check-circle"></i>
-                        <span>Solo personal autorizado</span>
+                        <span>Personal autorizado</span>
                     </span>
                 </div>
 
-                <!-- Escenario con transicion suave entre vistas -->
                 <div id="apbViewsStage" class="apb-views-stage" data-active-view="login">
 
-                    <!-- =====================================================
-                         VISTA 1: INICIO DE SESION TRADICIONAL
-                         ===================================================== -->
+                    <!-- VISTA 1: INICIO DE SESION -->
                     <div class="apb-view" data-view="login" aria-hidden="false">
                         <div class="apb-form-header">
-                            <h2 class="apb-form-title">Bienvenido de vuelta</h2>
+                            <h2 class="apb-form-title">Bienvenido</h2>
                             <p class="apb-form-subtitle">
-                                Ingresa tus credenciales corporativas para acceder al panel de ventas.
+                                Escriba su nombre de usuario y su contraseña para entrar al sistema.
                             </p>
                         </div>
 
                         <h:form id="loginForm">
                             <p:defaultCommand target="btnLogin"/>
 
-                            <!-- Campo Usuario -->
                             <div class="apb-field-group">
                                 <div class="apb-label-row">
-                                    <p:outputLabel for="username" value="Usuario" styleClass="apb-field-label"/>
+                                    <p:outputLabel for="username" value="Nombre de usuario" styleClass="apb-field-label"/>
                                 </div>
                                 <div class="apb-input-wrap">
                                     <i class="pi pi-user apb-field-icon" aria-hidden="true"></i>
                                     <p:inputText id="username"
                                                  value="#{loginBean.user.username}"
                                                  required="true"
-                                                 requiredMessage="Ingresa tu nombre de usuario"
+                                                 requiredMessage="Por favor, ingrese su nombre de usuario."
                                                  autocomplete="username"
-                                                 placeholder="Ej: apinilla"/>
+                                                 placeholder="Escriba su usuario"/>
                                 </div>
                                 <p:message for="username"/>
                             </div>
 
-                            <!-- Campo Contraseña -->
                             <div class="apb-field-group">
                                 <div class="apb-label-row">
                                     <p:outputLabel for="password" value="Contraseña" styleClass="apb-field-label"/>
                                     <span id="apbCapsLockBadge" class="apb-capslock-badge" role="status">
                                         <i class="pi pi-exclamation-triangle"></i>
-                                        <span>Bloq Mayús</span>
+                                        <span>Mayúsculas activadas</span>
                                     </span>
                                 </div>
                                 <div class="apb-input-wrap">
@@ -209,31 +196,29 @@
                                     <p:password id="password"
                                                 value="#{loginBean.user.password}"
                                                 required="true"
-                                                requiredMessage="Ingresa tu contraseña"
+                                                requiredMessage="Por favor, ingrese su contraseña."
                                                 toggleMask="true"
                                                 redisplay="false"
                                                 autocomplete="current-password"
-                                                placeholder="••••••••••••"/>
+                                                placeholder="Escriba su contraseña"/>
                                 </div>
                                 <p:message for="password"/>
                             </div>
 
-                            <!-- Opciones tradicionales: Recordarme y Recuperar contraseña -->
                             <div class="apb-options-row">
                                 <p:selectBooleanCheckbox id="remember"
                                                          value="#{loginBean.rememberMe}"
-                                                         itemLabel="Recordar usuario"/>
+                                                         itemLabel="Recordar mi usuario"/>
 
                                 <button type="button"
                                         class="apb-link-btn"
                                         onclick="ApbLogin.switchView('recovery')">
-                                    ¿Olvidaste tu contraseña?
+                                    ¿Olvidó su contraseña?
                                 </button>
                             </div>
 
-                            <!-- Boton de ingreso AJAX -->
                             <p:commandButton id="btnLogin"
-                                             value="Iniciar Sesión"
+                                             value="Ingresar al Sistema"
                                              icon="pi pi-arrow-right"
                                              iconPos="right"
                                              action="#{loginBean.login}"
@@ -244,33 +229,30 @@
                                              styleClass="apb-btn-primary"/>
                         </h:form>
 
-                        <!-- Politica de creacion de cuentas (sin registro publico) -->
                         <div class="apb-admin-notice" role="note">
                             <div class="apb-admin-notice-icon" aria-hidden="true">
-                                <i class="pi pi-shield"></i>
+                                <i class="pi pi-info-circle"></i>
                             </div>
                             <p>
-                                <strong>¿Necesitas una cuenta?</strong> El registro público está deshabilitado.
-                                Solo el <strong>Administrador</strong> puede crear y asignar usuarios desde el interior del sistema.
+                                <strong>¿Necesita una cuenta o ayuda para entrar?</strong>
+                                Solicite su usuario y contraseña al <strong>Administrador</strong> del sistema.
                             </p>
                         </div>
                     </div>
 
-                    <!-- =====================================================
-                         VISTA 2: RECUPERAR CONTRASENA
-                         ===================================================== -->
+                    <!-- VISTA 2: RECUPERAR CONTRASENA -->
                     <div class="apb-view" data-view="recovery" aria-hidden="true">
                         <button type="button"
                                 class="apb-back-btn"
                                 onclick="ApbLogin.switchView('login')">
                             <i class="pi pi-arrow-left"></i>
-                            <span>Volver al acceso</span>
+                            <span>Volver al inicio de sesión</span>
                         </button>
 
                         <div class="apb-form-header">
                             <h2 class="apb-form-title">Recuperar acceso</h2>
                             <p class="apb-form-subtitle">
-                                Ingresa tu usuario o correo corporativo registrado para gestionar el restablecimiento de tu contraseña.
+                                Escriba su nombre de usuario o correo registrado para solicitar ayuda con su contraseña.
                             </p>
                         </div>
 
@@ -288,7 +270,7 @@
                                     <p:inputText id="recoveryIdentifier"
                                                  value="#{loginBean.recoveryIdentifier}"
                                                  required="true"
-                                                 requiredMessage="Ingresa tu usuario o correo corporativo"
+                                                 requiredMessage="Ingrese su usuario o correo electrónico."
                                                  autocomplete="email"
                                                  placeholder="Ej: usuario@empresa.cl"/>
                                 </div>
@@ -296,7 +278,7 @@
                             </div>
 
                             <p:commandButton id="btnRecovery"
-                                             value="Solicitar recuperación"
+                                             value="Enviar solicitud"
                                              icon="pi pi-send"
                                              iconPos="right"
                                              action="#{loginBean.solicitarRecuperacion}"
@@ -309,18 +291,16 @@
 
                         <div class="apb-admin-notice" role="note">
                             <div class="apb-admin-notice-icon" aria-hidden="true">
-                                <i class="pi pi-info-circle"></i>
+                                <i class="pi pi-shield"></i>
                             </div>
                             <p>
-                                Si no recuerdas tu usuario corporativo o tu cuenta se encuentra bloqueada,
-                                solicita asistencia directa al <strong>Administrador del sistema</strong>.
+                                Si no recuerda su usuario o su cuenta está desactivada, comuníquese directamente con el
+                                <strong>Administrador</strong>.
                             </p>
                         </div>
                     </div>
 
-                    <!-- =====================================================
-                         VISTA 3: CONFIRMACION DE RECUPERACION (MAQUETA)
-                         ===================================================== -->
+                    <!-- VISTA 3: CONFIRMACION DE RECUPERACION -->
                     <div class="apb-view" data-view="recovery-sent" aria-hidden="true">
                         <h:panelGroup id="recoveryConfirmation" layout="block" styleClass="apb-recovery-success-box">
                             <div class="apb-success-orb" aria-hidden="true">
@@ -329,7 +309,7 @@
 
                             <h2 class="apb-form-title">Solicitud registrada</h2>
                             <p class="apb-form-subtitle">
-                                Si la cuenta coincide con un usuario activo, se enviarán las instrucciones de restablecimiento asociadas a:
+                                Si el usuario se encuentra activo, se gestionará el restablecimiento asociado a:
                             </p>
 
                             <span class="apb-recovery-target">
@@ -356,13 +336,11 @@
             </div>
         </section>
 
-        <!-- Pie de pagina editable -->
         <footer class="apb-page-footer">
             #{companyFooter}
         </footer>
     </main>
 
-    <!-- Script interactivo modular -->
     <h:outputScript name="js/login-futuristic.js" library="apb-login"/>
 </h:body>
 </html>

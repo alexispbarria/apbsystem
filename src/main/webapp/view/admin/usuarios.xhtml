@@ -7,34 +7,34 @@
 
     <ui:param name="activePage" value="usuarios"/>
 
-    <ui:define name="title">APB SALES · Gestión de Usuarios y Cargos (ADMIN)</ui:define>
+    <ui:define name="title">APB SALES · Usuarios y Cargos (ADMIN)</ui:define>
 
     <ui:define name="content">
 
         <!-- CABECERA -->
         <div class="apb-pos-header">
             <div>
-                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
                     <a href="#{request.contextPath}/view/mailbox/index.hsm"
                        class="apb-cta-secondary"
-                       style="height:34px;padding:0 12px;font-size:0.80rem;">
+                       style="height:40px;padding:0 14px;font-size:0.88rem;">
                         <i class="pi pi-arrow-left"></i>
-                        <span>Dashboard</span>
+                        <span>Volver al Inicio</span>
                     </a>
                     <span class="apb-role-pill apb-role-admin">
                         <i class="pi pi-shield"></i>
                         <span>Exclusivo Administrador</span>
                     </span>
                 </div>
-                <h1 class="apb-hero-title" style="font-size:1.65rem;">
+                <h1 class="apb-hero-title" style="font-size:1.85rem;">
                     Gestión de <span>Usuarios y Cargos</span>
                 </h1>
                 <p class="apb-hero-subtitle" style="margin-top:4px;">
-                    Creación interna de cuentas para trabajadores y administradores con RUT validado (<code>xxxxxxxx-x</code>) y cifrado BCrypt.
+                    Administre las cuentas de trabajadores y administradores, sus cargos y contraseñas de acceso.
                 </p>
             </div>
 
-            <h:form id="usrTopActions" style="display:flex;gap:10px;flex-wrap:wrap;">
+            <h:form id="usrTopActions" style="display:flex;gap:12px;flex-wrap:wrap;">
                 <p:commandButton value="Nuevo Cargo"
                                  icon="pi pi-key"
                                  action="#{usuarioBean.abrirNuevoCargo}"
@@ -46,7 +46,7 @@
                                  icon="pi pi-user-plus"
                                  action="#{usuarioBean.abrirNuevoUsuario}"
                                  process="@this"
-                                 update=":usuarioDlgForm"
+                                 update=":usuarioDlgForm :dlgUsuarioHeader"
                                  oncomplete="PF('dlgUsuario').show();"
                                  styleClass="apb-pf-btn"/>
             </h:form>
@@ -55,8 +55,8 @@
         <h:form id="usuariosForm">
 
             <!-- MINI KPIS DE CUENTAS -->
-            <section class="apb-kpi-grid" style="margin-bottom:20px;">
-                <article class="apb-kpi-card" style="--stagger:1; --kpi-accent:#00e5ff;">
+            <section class="apb-kpi-grid" style="margin-bottom:26px;">
+                <article class="apb-kpi-card" style="--kpi-accent: var(--apb-primary-bright);">
                     <div class="apb-kpi-top">
                         <span class="apb-kpi-icon"><i class="pi pi-users"></i></span>
                         <span class="apb-mini-tag tag-pos">Total</span>
@@ -65,29 +65,27 @@
                     <div class="apb-kpi-value">#{usuarioBean.totalUsuarios}</div>
                 </article>
 
-                <article class="apb-kpi-card" style="--stagger:2; --kpi-accent:#10b981;">
+                <article class="apb-kpi-card" style="--kpi-accent: var(--apb-success);">
                     <div class="apb-kpi-top">
-                        <span class="apb-kpi-icon"><i class="pi pi-check-circle"></i></span>
+                        <span class="apb-kpi-icon is-success"><i class="pi pi-check-circle"></i></span>
                         <span class="apb-mini-tag tag-live">Habilitados</span>
                     </div>
                     <div class="apb-kpi-label">Usuarios Activos</div>
                     <div class="apb-kpi-value">#{usuarioBean.totalActivos}</div>
                 </article>
 
-                <article class="apb-kpi-card" style="--stagger:3; --kpi-accent:#a78bfa;">
+                <article class="apb-kpi-card" style="--kpi-accent: var(--apb-admin-color);">
                     <div class="apb-kpi-top">
-                        <span class="apb-kpi-icon" style="background:var(--apb-admin-bg);border-color:var(--apb-admin-border);">
-                            <i class="pi pi-shield"></i>
-                        </span>
-                        <span class="apb-mini-tag tag-admin">ADMIN</span>
+                        <span class="apb-kpi-icon is-admin"><i class="pi pi-shield"></i></span>
+                        <span class="apb-mini-tag tag-admin">Admin</span>
                     </div>
                     <div class="apb-kpi-label">Administradores</div>
                     <div class="apb-kpi-value">#{usuarioBean.totalAdmins}</div>
                 </article>
 
-                <article class="apb-kpi-card" style="--stagger:4; --kpi-accent:#34d399;">
+                <article class="apb-kpi-card" style="--kpi-accent: var(--apb-success);">
                     <div class="apb-kpi-top">
-                        <span class="apb-kpi-icon"><i class="pi pi-id-card"></i></span>
+                        <span class="apb-kpi-icon is-success"><i class="pi pi-id-card"></i></span>
                         <span class="apb-mini-tag tag-live">Operativos</span>
                     </div>
                     <div class="apb-kpi-label">Trabajadores / Cajeros</div>
@@ -123,7 +121,7 @@
                     </p:selectOneMenu>
                 </div>
 
-                <div style="display:flex;gap:8px;">
+                <div style="display:flex;gap:10px;">
                     <p:commandButton value="Buscar"
                                      icon="pi pi-search"
                                      action="#{usuarioBean.buscar}"
@@ -155,53 +153,53 @@
                             #{usuarioBean.getInicialesUsuario(u)}
                         </span>
                         <div>
-                            <div style="font-weight:600;color:var(--apb-text-primary);">
+                            <div style="font-weight:700;color:var(--apb-text-primary);">
                                 #{u.fullName}
                                 <h:panelGroup rendered="#{usuarioBean.isEsUsuarioActual(u)}">
                                     <span class="apb-mini-tag tag-pos" style="margin-left:6px;">Tú</span>
                                 </h:panelGroup>
                             </div>
-                            <div style="font-size:0.76rem;color:var(--apb-text-secondary);">
+                            <div style="font-size:0.84rem;color:var(--apb-text-secondary);">
                                 @#{u.username} · #{u.email}
                             </div>
                         </div>
                     </div>
                 </p:column>
 
-                <p:column headerText="RUT" style="width:135px;">
-                    <span style="font-family:var(--apb-font-mono);color:var(--apb-primary);font-weight:600;font-size:0.82rem;">
+                <p:column headerText="RUT" style="width:140px;">
+                    <span class="apb-text-accent" style="font-family:var(--apb-font-mono);font-size:0.88rem;">
                         #{u.rut}
                     </span>
                 </p:column>
 
-                <p:column headerText="Perfil / Cargo" style="width:185px;">
+                <p:column headerText="Perfil / Cargo" style="width:195px;">
                     <span class="apb-role-pill #{usuarioBean.isCuentaAdmin(u) ? 'apb-role-admin' : 'apb-role-worker'}">
                         <i class="pi #{usuarioBean.isCuentaAdmin(u) ? 'pi-shield' : 'pi-id-card'}"></i>
                         <span>#{u.cargos ne null ? u.cargos.nombre : (usuarioBean.isCuentaAdmin(u) ? 'Administrador' : 'Trabajador')}</span>
                     </span>
                 </p:column>
 
-                <p:column headerText="Estado" style="width:110px;text-align:center;">
+                <p:column headerText="Estado" style="width:115px;text-align:center;">
                     <span class="apb-stock-pill #{u.enabled ? 'is-ok' : 'is-empty'}">
                         #{u.enabled ? 'Activo' : 'Inactivo'}
                     </span>
                 </p:column>
 
                 <p:column headerText="Creado" style="width:125px;">
-                    <span style="font-family:var(--apb-font-mono);font-size:0.76rem;color:var(--apb-text-muted);">
+                    <span class="apb-text-muted" style="font-family:var(--apb-font-mono);font-size:0.84rem;">
                         <h:outputText value="#{u.created}">
                             <f:convertDateTime pattern="dd/MM/yyyy"/>
                         </h:outputText>
                     </span>
                 </p:column>
 
-                <p:column headerText="Acciones" style="width:170px;text-align:center;">
-                    <div style="display:inline-flex;gap:6px;">
+                <p:column headerText="Acciones" style="width:175px;text-align:center;">
+                    <div style="display:inline-flex;gap:8px;">
                         <p:commandButton icon="pi pi-pencil"
                                          title="Editar datos y cargo"
                                          action="#{usuarioBean.abrirEditarUsuario(u)}"
                                          process="@this"
-                                         update=":usuarioDlgForm"
+                                         update=":usuarioDlgForm :dlgUsuarioHeader"
                                          oncomplete="PF('dlgUsuario').show();"
                                          styleClass="apb-pf-btn-ghost apb-pf-btn-sm"/>
 
@@ -227,18 +225,20 @@
 
         </h:form>
 
-        <!-- =================================================================
-             MODAL 1: CREAR / EDITAR USUARIO
-             ================================================================= -->
-        <p:dialog header="#{usuarioBean.usuarioForm.id eq null ? 'Crear Nueva Cuenta de Usuario' : 'Editar Cuenta de Usuario'}"
-                  widgetVar="dlgUsuario"
+        <!-- MODAL 1: CREAR / EDITAR USUARIO -->
+        <p:dialog widgetVar="dlgUsuario"
                   modal="true"
                   resizable="false"
-                  width="560"
+                  width="580"
                   appendTo="@(body)">
+            <f:facet name="header">
+                <h:panelGroup id="dlgUsuarioHeader">
+                    #{usuarioBean.usuarioForm.id eq null ? 'Crear Nueva Cuenta de Usuario' : 'Editar Cuenta de Usuario'}
+                </h:panelGroup>
+            </f:facet>
             <h:form id="usuarioDlgForm">
 
-                <div class="apb-form-grid-2" style="margin-bottom:12px;">
+                <div class="apb-form-grid-2" style="margin-bottom:14px;">
                     <div class="apb-field-col">
                         <label>Nombre Completo *</label>
                         <p:inputText value="#{usuarioBean.usuarioForm.fullName}"
@@ -259,15 +259,15 @@
                                      placeholder="Ej: 12345678-5">
                             <f:validator validatorId="rutValidator"/>
                         </p:inputText>
-                        <div id="apbRutLiveStatus" class="apb-rut-live-badge" style="margin-top:2px;">
+                        <div id="apbRutLiveStatus" class="apb-rut-live-badge" style="margin-top:4px;">
                             <i class="pi pi-info-circle"></i>
-                            <span>Convención: xxxxxxxx-x</span>
+                            <span>Formato: xxxxxxxx-x</span>
                         </div>
                         <p:message for="rutUsuarioInput"/>
                     </div>
                 </div>
 
-                <div class="apb-form-grid-2" style="margin-bottom:12px;">
+                <div class="apb-form-grid-2" style="margin-bottom:14px;">
                     <div class="apb-field-col">
                         <label>Nombre de Usuario (login) *</label>
                         <p:inputText value="#{usuarioBean.usuarioForm.username}"
@@ -285,7 +285,7 @@
                     </div>
                 </div>
 
-                <div class="apb-form-grid-2" style="margin-bottom:14px;">
+                <div class="apb-form-grid-2" style="margin-bottom:16px;">
                     <div class="apb-field-col">
                         <label>Cargo / Nivel de Acceso *</label>
                         <p:selectOneMenu value="#{usuarioBean.cargoIdSeleccionado}" required="true">
@@ -295,17 +295,16 @@
 
                     <h:panelGroup layout="block" styleClass="apb-field-col" rendered="#{usuarioBean.usuarioForm.id ne null}">
                         <label>Estado de la cuenta</label>
-                        <div style="height:44px;display:flex;align-items:center;">
+                        <div style="height:48px;display:flex;align-items:center;">
                             <p:selectBooleanCheckbox value="#{usuarioBean.usuarioForm.enabled}" itemLabel="Cuenta activa"/>
                         </div>
                     </h:panelGroup>
                 </div>
 
-                <!-- Contraseña inicial al crear (o cambio opcional al editar) -->
-                <div style="padding:14px;border-radius:12px;background:rgba(15,26,52,0.55);border:1px solid var(--apb-border);margin-bottom:16px;">
-                    <div style="font-size:0.78rem;font-weight:600;color:var(--apb-primary);margin-bottom:10px;">
+                <div class="apb-subtle-panel" style="margin-bottom:20px;">
+                    <div class="apb-text-accent" style="font-size:0.88rem;margin-bottom:12px;">
                         <i class="pi pi-lock" style="margin-right:6px;"></i>
-                        #{usuarioBean.usuarioForm.id eq null ? 'Contraseña inicial (mínimo 6 caracteres) *' : 'Cambiar contraseña (opcional — déjalo vacío para mantener la actual)'}
+                        #{usuarioBean.usuarioForm.id eq null ? 'Contraseña inicial (mínimo 6 caracteres) *' : 'Cambiar contraseña (opcional — déjelo vacío para mantener la actual)'}
                     </div>
                     <div class="apb-form-grid-2">
                         <div class="apb-field-col">
@@ -325,8 +324,8 @@
                     </div>
                 </div>
 
-                <div style="display:flex;justify-content:flex-end;gap:10px;">
-                    <button type="button" class="apb-cta-secondary" style="height:42px;" onclick="PF('dlgUsuario').hide();">
+                <div style="display:flex;justify-content:flex-end;gap:12px;">
+                    <button type="button" class="apb-cta-secondary" style="height:46px;" onclick="PF('dlgUsuario').hide();">
                         Cancelar
                     </button>
                     <p:commandButton value="#{usuarioBean.usuarioForm.id eq null ? 'Crear Cuenta' : 'Guardar Cambios'}"
@@ -339,34 +338,32 @@
             </h:form>
         </p:dialog>
 
-        <!-- =================================================================
-             MODAL 2: RESTABLECER CONTRASENA
-             ================================================================= -->
+        <!-- MODAL 2: RESTABLECER CONTRASENA -->
         <p:dialog header="Restablecer Contraseña"
                   widgetVar="dlgResetPassword"
                   modal="true"
                   resizable="false"
-                  width="440"
+                  width="460"
                   appendTo="@(body)">
             <h:form id="resetPassDlgForm">
                 <h:panelGroup rendered="#{usuarioBean.usuarioReset ne null}">
-                    <div class="apb-session-cell" style="margin-bottom:14px;">
+                    <div class="apb-session-cell" style="margin-bottom:16px;">
                         <span>Cuenta seleccionada</span>
                         <strong>#{usuarioBean.usuarioReset.fullName} (@#{usuarioBean.usuarioReset.username})</strong>
                     </div>
 
-                    <div class="apb-field-col" style="margin-bottom:12px;">
+                    <div class="apb-field-col" style="margin-bottom:14px;">
                         <label>Nueva contraseña (mín. 6 caracteres) *</label>
                         <p:password value="#{usuarioBean.resetPasswordNueva}" toggleMask="true" redisplay="false" required="true"/>
                     </div>
 
-                    <div class="apb-field-col" style="margin-bottom:16px;">
+                    <div class="apb-field-col" style="margin-bottom:20px;">
                         <label>Confirmar nueva contraseña *</label>
                         <p:password value="#{usuarioBean.resetPasswordConfirmar}" toggleMask="true" redisplay="false" required="true"/>
                     </div>
 
-                    <div style="display:flex;justify-content:flex-end;gap:10px;">
-                        <button type="button" class="apb-cta-secondary" style="height:42px;" onclick="PF('dlgResetPassword').hide();">
+                    <div style="display:flex;justify-content:flex-end;gap:12px;">
+                        <button type="button" class="apb-cta-secondary" style="height:46px;" onclick="PF('dlgResetPassword').hide();">
                             Cancelar
                         </button>
                         <p:commandButton value="Restablecer Clave"
@@ -380,30 +377,28 @@
             </h:form>
         </p:dialog>
 
-        <!-- =================================================================
-             MODAL 3: NUEVO CARGO
-             ================================================================= -->
+        <!-- MODAL 3: NUEVO CARGO -->
         <p:dialog header="Crear Nuevo Cargo"
                   widgetVar="dlgCargo"
                   modal="true"
                   resizable="false"
-                  width="430"
+                  width="450"
                   appendTo="@(body)">
             <h:form id="cargoDlgForm">
-                <div class="apb-field-col" style="margin-bottom:12px;">
+                <div class="apb-field-col" style="margin-bottom:14px;">
                     <label>Código del Cargo *</label>
                     <p:inputText value="#{usuarioBean.cargoForm.codigo}"
                                  required="true"
                                  placeholder="Ej: CAJERO, VENDEDOR, SUPERVISOR"/>
                 </div>
-                <div class="apb-field-col" style="margin-bottom:16px;">
+                <div class="apb-field-col" style="margin-bottom:20px;">
                     <label>Nombre Descriptivo *</label>
                     <p:inputText value="#{usuarioBean.cargoForm.nombre}"
                                  required="true"
                                  placeholder="Ej: Cajero de Sucursal"/>
                 </div>
-                <div style="display:flex;justify-content:flex-end;gap:10px;">
-                    <button type="button" class="apb-cta-secondary" style="height:42px;" onclick="PF('dlgCargo').hide();">
+                <div style="display:flex;justify-content:flex-end;gap:12px;">
+                    <button type="button" class="apb-cta-secondary" style="height:46px;" onclick="PF('dlgCargo').hide();">
                         Cancelar
                     </button>
                     <p:commandButton value="Guardar Cargo"

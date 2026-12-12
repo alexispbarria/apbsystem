@@ -7,7 +7,7 @@
 
     <ui:param name="activePage" value="cajero"/>
 
-    <ui:define name="title">APB SALES · Pantalla de Cajero (POS)</ui:define>
+    <ui:define name="title">APB SALES · Pantalla de Cajero</ui:define>
 
     <ui:define name="content">
 
@@ -16,12 +16,12 @@
             <!-- CABECERA DE CAJERO -->
             <div class="apb-pos-header">
                 <div>
-                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
                         <a href="#{request.contextPath}/view/mailbox/index.hsm"
                            class="apb-cta-secondary"
-                           style="height:34px;padding:0 12px;font-size:0.80rem;">
+                           style="height:40px;padding:0 14px;font-size:0.88rem;">
                             <i class="pi pi-arrow-left"></i>
-                            <span>Dashboard</span>
+                            <span>Volver al Inicio</span>
                         </a>
                         <span class="apb-mini-tag #{cajeroBean.cajaAbierta ? 'tag-live' : 'tag-soon'}">
                             #{cajeroBean.cajaAbierta ? 'Caja Abierta' : 'Caja Cerrada'}
@@ -31,22 +31,21 @@
                             <span>Operador: #{sessionBean.rolEtiqueta}</span>
                         </span>
                     </div>
-                    <h1 class="apb-hero-title" style="font-size:1.65rem;">
-                        Terminal de <span>Cajero</span>
+                    <h1 class="apb-hero-title" style="font-size:1.85rem;">
+                        Pantalla de <span>Cajero</span>
                     </h1>
                 </div>
 
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                     <a href="#{request.contextPath}/view/ventas/index.hsm"
                        class="apb-cta-secondary"
-                       style="height:38px;padding:0 14px;font-size:0.82rem;">
+                       style="height:44px;padding:0 16px;">
                         <i class="pi pi-ticket"></i>
                         <span>Historial de Ventas</span>
                     </a>
                     <h:panelGroup rendered="#{cajeroBean.cajaAbierta}">
                         <button type="button"
-                                class="apb-cta-secondary"
-                                style="height:38px;padding:0 14px;font-size:0.82rem;border-color:rgba(244,63,94,0.45);color:#fecdd3;"
+                                class="apb-cta-danger-outline"
                                 onclick="PF('dlgCerrarCaja').show();">
                             <i class="pi pi-lock"></i>
                             <span>Cerrar / Arquear Caja</span>
@@ -55,26 +54,24 @@
                 </div>
             </div>
 
-            <!-- =============================================================
-                 ESTADO A: SIN CAJA ABIERTA -> APERTURA CON VALOR DE CAJA INICIAL
-                 ============================================================= -->
+            <!-- ESTADO A: APERTURA DE CAJA -->
             <h:panelGroup layout="block" rendered="#{not cajeroBean.cajaAbierta}" styleClass="apb-apertura-card">
-                <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
-                    <span class="apb-module-icon" style="width:52px;height:52px;font-size:1.35rem;">
+                <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+                    <span class="apb-shortcut-icon" style="width:56px;height:56px;font-size:1.45rem;">
                         <i class="pi pi-wallet"></i>
                     </span>
                     <div>
-                        <h2 style="margin:0;font-family:var(--apb-font-display);font-size:1.3rem;">
+                        <h2 style="margin:0 0 4px;font-family:var(--apb-font-display);font-size:1.42rem;">
                             Apertura de Turno de Caja
                         </h2>
-                        <span style="font-size:0.84rem;color:var(--apb-text-secondary);">
-                            Registra el <strong>valor de caja inicial</strong> (sencillo / fondo fijo) antes de comenzar a vender.
+                        <span style="font-size:0.94rem;color:var(--apb-text-secondary);">
+                            Ingrese el <strong>dinero inicial en caja</strong> (sencillo / fondo fijo) antes de comenzar a cobrar.
                         </span>
                     </div>
                 </div>
 
                 <h:form id="aperturaCajaForm">
-                    <div class="apb-field-col" style="margin-bottom:16px;">
+                    <div class="apb-field-col" style="margin-bottom:18px;">
                         <p:outputLabel for="montoInicialInput" value="Valor de Caja Inicial (CLP)"/>
                         <p:inputNumber id="montoInicialInput"
                                        value="#{cajeroBean.montoCajaInicial}"
@@ -88,7 +85,7 @@
                         <p:message for="montoInicialInput"/>
                     </div>
 
-                    <div class="apb-field-col" style="margin-bottom:20px;">
+                    <div class="apb-field-col" style="margin-bottom:24px;">
                         <p:outputLabel for="obsApertura" value="Observación de apertura (opcional)"/>
                         <p:inputText id="obsApertura"
                                      value="#{cajeroBean.observacionApertura}"
@@ -101,16 +98,14 @@
                                      process="@form"
                                      update=":cajeroRoot :appMessages"
                                      styleClass="apb-pf-btn"
-                                     style="width:100%;height:48px;"/>
+                                     style="width:100%;height:52px;"/>
                 </h:form>
             </h:panelGroup>
 
-            <!-- =============================================================
-                 ESTADO B: CAJA ABIERTA -> POS COMPLETO CON BUSQUEDA DUAL
-                 ============================================================= -->
+            <!-- ESTADO B: CAJA ABIERTA -> POS COMPLETO -->
             <h:panelGroup layout="block" rendered="#{cajeroBean.cajaAbierta}">
 
-                <!-- Barra de estado del turno actual (Caja inicial + acumulados) -->
+                <!-- Barra de estado del turno actual -->
                 <div class="apb-caja-banner">
                     <div class="apb-caja-stats">
                         <div class="apb-caja-stat-item">
@@ -119,7 +114,7 @@
                         </div>
                         <div class="apb-caja-stat-item">
                             <span>Caja Inicial</span>
-                            <strong style="color:#6ee7b7;">#{cajeroBean.formatoCLP(cajeroBean.cajaActual.montoInicial)}</strong>
+                            <strong class="apb-text-money">#{cajeroBean.formatoCLP(cajeroBean.cajaActual.montoInicial)}</strong>
                         </div>
                         <div class="apb-caja-stat-item">
                             <span>Ventas Efectivo</span>
@@ -131,61 +126,59 @@
                         </div>
                         <div class="apb-caja-stat-item">
                             <span>Esperado en Caja</span>
-                            <strong style="color:var(--apb-primary);">#{cajeroBean.formatoCLP(cajeroBean.cajaActual.montoEsperadoCierre)}</strong>
+                            <strong class="apb-text-accent">#{cajeroBean.formatoCLP(cajeroBean.cajaActual.montoEsperadoCierre)}</strong>
                         </div>
                     </div>
 
-                    <div style="font-family:var(--apb-font-mono);font-size:0.74rem;color:var(--apb-text-secondary);">
-                        Atajo escáner: <strong>[F2]</strong>
-                    </div>
+                    <span class="apb-mini-tag tag-pos">
+                        Atajo escáner: F2
+                    </span>
                 </div>
 
                 <!-- Banner de confirmacion de ultima venta -->
                 <h:panelGroup layout="block"
                               rendered="#{cajeroBean.ultimaVentaRegistrada ne null}"
-                              style="margin-bottom:16px;padding:12px 18px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.40);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-                    <span style="font-size:0.86rem;color:#d1fae5;">
-                        <i class="pi pi-check-circle" style="margin-right:8px;color:#34d399;"></i>
+                              styleClass="apb-banner-success">
+                    <span>
+                        <i class="pi pi-check-circle" style="margin-right:8px;"></i>
                         Última venta registrada: <strong>#{cajeroBean.ultimaVentaRegistrada.folio}</strong>
                         · Total: <strong>#{cajeroBean.formatoCLP(cajeroBean.ultimaVentaRegistrada.total)}</strong>
                         (#{cajeroBean.ultimaVentaRegistrada.metodoPago})
                         <h:outputText rendered="#{cajeroBean.ultimaVentaRegistrada.vuelto gt 0}"
                                       value=" · Vuelto: #{cajeroBean.formatoCLP(cajeroBean.ultimaVentaRegistrada.vuelto)}"/>
                     </span>
-                    <a href="#{request.contextPath}/view/ventas/index.hsm"
-                       style="font-size:0.78rem;font-weight:600;color:#6ee7b7;">
+                    <a href="#{request.contextPath}/view/ventas/index.hsm">
                         Ver historial →
                     </a>
                 </h:panelGroup>
 
                 <div class="apb-pos-grid">
 
-                    <!-- COLUMNA IZQUIERDA: CATALOGO RAPIDO (2 BUSQUEDAS) + CLIENTE -->
-                    <div style="display:flex;flex-direction:column;gap:18px;">
+                    <!-- COLUMNA IZQUIERDA: BUSQUEDA DE PRODUCTOS + CLIENTE -->
+                    <div style="display:flex;flex-direction:column;gap:24px;">
 
                         <section class="apb-glass-panel">
-                            <div class="apb-section-head" style="margin-bottom:12px;">
+                            <div class="apb-section-head" style="margin-bottom:16px;">
                                 <h2 class="apb-panel-title" style="margin:0;">
-                                    <i class="pi pi-th-large"></i>
-                                    <span>Catálogo Rápido</span>
+                                    <i class="pi pi-search"></i>
+                                    <span>Buscar Productos</span>
                                 </h2>
-                                <span class="apb-mini-tag tag-pos">2 modos de búsqueda</span>
+                                <span class="apb-mini-tag tag-pos">Escáner o Nombre</span>
                             </div>
 
-                            <!-- 2 FORMAS DE BUSQUEDA: CODIGO DE BARRAS + NOMBRE DE PRODUCTO -->
+                            <!-- 2 FORMAS DE BUSQUEDA -->
                             <div class="apb-search-dual-grid">
 
-                                <!-- MODO 1: CODIGO DE BARRAS (PISTOLA USB + CAMARA) -->
+                                <!-- MODO 1: CODIGO DE BARRAS -->
                                 <div class="apb-search-box is-barcode">
                                     <div class="apb-search-box-label">
                                         <span><i class="pi pi-qrcode" style="margin-right:6px;color:var(--apb-primary);"></i>1. Código de Barras</span>
-                                        <span class="apb-mini-tag tag-pos">F2 / USB / Cámara</span>
+                                        <span class="apb-mini-tag tag-pos">F2 / Cámara</span>
                                     </div>
 
                                     <h:form id="barcodeForm">
                                         <p:defaultCommand target="btnBuscarBarra"/>
 
-                                        <!-- RemoteCommand invocado automaticamente por la camara html5-qrcode -->
                                         <p:remoteCommand name="rcCodigoBarraEscaneado"
                                                          action="#{cajeroBean.buscarYAgregarPorCodigoBarra}"
                                                          process="@this"
@@ -195,7 +188,7 @@
                                         <div style="display:flex;gap:8px;">
                                             <p:inputText id="barcodeInput"
                                                          value="#{cajeroBean.codigoBarraBusqueda}"
-                                                         placeholder="Escanea o escribe código..."
+                                                         placeholder="Escanee o escriba código..."
                                                          autocomplete="off"
                                                          style="flex:1;"/>
                                             <p:commandButton id="btnBuscarBarra"
@@ -209,7 +202,7 @@
                                             <button type="button"
                                                     id="apbCameraToggleBtn"
                                                     class="apb-cta-secondary"
-                                                    style="height:44px;padding:0 12px;font-size:0.80rem;"
+                                                    style="height:48px;padding:0 14px;"
                                                     onclick="ApbApp.toggleCameraScanner();">
                                                 <i class="pi pi-camera"></i>
                                                 <span>Cámara</span>
@@ -217,28 +210,27 @@
                                         </div>
                                     </h:form>
 
-                                    <!-- Visor de camara html5-qrcode -->
                                     <div id="apbCameraStage" class="apb-camera-stage">
                                         <div id="apbQrReader"></div>
                                         <div id="apbCameraStatus"
-                                             style="margin-top:8px;font-size:0.75rem;color:var(--apb-text-secondary);text-align:center;">
+                                             style="margin-top:8px;font-size:0.84rem;color:var(--apb-text-secondary);text-align:center;">
                                             Preparando escáner de cámara...
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- MODO 2: BUSQUEDA EN VIVO POR NOMBRE DE PRODUCTO -->
+                                <!-- MODO 2: NOMBRE DE PRODUCTO -->
                                 <div class="apb-search-box">
                                     <div class="apb-search-box-label">
-                                        <span><i class="pi pi-search" style="margin-right:6px;color:var(--apb-primary);"></i>2. Nombre de Producto</span>
-                                        <span class="apb-mini-tag tag-live">En vivo</span>
+                                        <span><i class="pi pi-search" style="margin-right:6px;color:var(--apb-primary);"></i>2. Buscar por Nombre</span>
+                                        <span class="apb-mini-tag tag-live">Instantáneo</span>
                                     </div>
 
                                     <h:form id="nombreSearchForm">
                                         <div style="display:flex;gap:8px;">
                                             <p:inputText id="nombreInput"
                                                          value="#{cajeroBean.terminoNombreBusqueda}"
-                                                         placeholder="Escribe nombre, SKU o categoría..."
+                                                         placeholder="Escriba nombre o categoría..."
                                                          autocomplete="off"
                                                          style="flex:1;">
                                                 <p:ajax event="keyup"
@@ -258,15 +250,14 @@
 
                             </div>
 
-                            <!-- LISTADO DE RESULTADOS SEGUN BUSQUEDA -->
+                            <!-- RESULTADOS -->
                             <h:form id="resultadosForm">
-                                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:0.78rem;color:var(--apb-text-secondary);">
-                                    <span>Productos disponibles (#{cajeroBean.resultadosBusqueda.size()})</span>
-                                    <span>Haz clic en <strong>+ Agregar</strong> para sumar al ticket</span>
+                                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:0.90rem;color:var(--apb-text-secondary);flex-wrap:wrap;gap:8px;">
+                                    <span>Productos disponibles: <strong>#{cajeroBean.resultadosBusqueda.size()}</strong></span>
+                                    <span>Presione <strong>+ Agregar</strong> para sumar al ticket</span>
                                 </div>
 
-                                <h:panelGroup rendered="#{empty cajeroBean.resultadosBusqueda}" layout="block"
-                                              style="padding:22px;text-align:center;color:var(--apb-text-muted);font-size:0.85rem;border:1px dashed var(--apb-border);border-radius:12px;">
+                                <h:panelGroup rendered="#{empty cajeroBean.resultadosBusqueda}" layout="block" styleClass="apb-empty-box">
                                     No se encontraron productos activos para esa búsqueda.
                                 </h:panelGroup>
 
@@ -274,19 +265,19 @@
                                     <ui:repeat value="#{cajeroBean.resultadosBusqueda}" var="prod">
                                         <div class="apb-catalog-row">
                                             <div style="min-width:0;flex:1;">
-                                                <div style="font-weight:600;font-size:0.90rem;color:var(--apb-text-primary);">
+                                                <div style="font-weight:700;font-size:0.98rem;color:var(--apb-text-primary);">
                                                     #{prod.nombre}
                                                 </div>
-                                                <div style="font-family:var(--apb-font-mono);font-size:0.71rem;color:var(--apb-text-muted);margin-top:2px;">
+                                                <div style="font-size:0.82rem;color:var(--apb-text-muted);margin-top:2px;">
                                                     #{prod.categoria ne null ? prod.categoria.nombre : 'General'} · SKU: #{prod.sku} · Barra: #{prod.codigoBarra}
                                                 </div>
                                             </div>
 
-                                            <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+                                            <div style="display:flex;align-items:center;gap:14px;flex-shrink:0;flex-wrap:wrap;">
                                                 <span class="apb-stock-pill #{prod.stockActual eq 0 ? 'is-empty' : (prod.stockBajo ? 'is-low' : 'is-ok')}">
                                                     Stock: #{prod.stockActual}
                                                 </span>
-                                                <strong style="font-family:var(--apb-font-display);font-size:0.96rem;color:var(--apb-primary);min-width:74px;text-align:right;">
+                                                <strong class="apb-text-accent" style="font-family:var(--apb-font-display);font-size:1.06rem;min-width:84px;text-align:right;">
                                                     #{cajeroBean.formatoCLP(prod.precioVenta)}
                                                 </strong>
                                                 <p:commandButton value="Agregar"
@@ -303,25 +294,25 @@
                             </h:form>
                         </section>
 
-                        <!-- ASOCIACION DE CLIENTE (RUT xxxxxxxx-x) -->
+                        <!-- ASOCIACION DE CLIENTE -->
                         <section class="apb-glass-panel">
-                            <div class="apb-section-head" style="margin-bottom:6px;">
+                            <div class="apb-section-head" style="margin-bottom:8px;">
                                 <h2 class="apb-panel-title" style="margin:0;">
                                     <i class="pi pi-id-card"></i>
-                                    <span>Cliente (Opcional · Métricas)</span>
+                                    <span>Cliente (Opcional)</span>
                                 </h2>
-                                <span class="apb-mini-tag tag-live">RUT xxxxxxxx-x</span>
+                                <span class="apb-mini-tag tag-live">RUT sin puntos</span>
                             </div>
 
-                            <h:form id="clientePosForm" styleClass="apb-rut-box" style="margin-top:8px;">
-                                <div class="apb-rut-row" style="margin-top:0;">
+                            <h:form id="clientePosForm" styleClass="apb-rut-box">
+                                <div class="apb-rut-row">
                                     <div class="apb-rut-input-wrap">
                                         <p:inputText id="rutCliInput"
                                                      value="#{cajeroBean.rutClienteBusqueda}"
                                                      converter="rutConverter"
                                                      maxlength="10"
                                                      styleClass="apb-rut-input"
-                                                     placeholder="Buscar RUT Ej: 12345678-5">
+                                                     placeholder="Ej: 12345678-5">
                                             <f:validator validatorId="rutValidator"/>
                                         </p:inputText>
                                     </div>
@@ -343,31 +334,34 @@
 
                                 <div id="apbRutLiveStatus" class="apb-rut-live-badge">
                                     <i class="pi pi-info-circle"></i>
-                                    <span>Convención: xxxxxxxx-x (sin puntos)</span>
+                                    <span>Formato: xxxxxxxx-x (sin puntos)</span>
                                 </div>
                                 <p:message for="rutCliInput"/>
 
                                 <!-- Cliente asociado -->
                                 <h:panelGroup layout="block"
                                               rendered="#{cajeroBean.clienteSeleccionado ne null}"
-                                              style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.38);color:#a7f3d0;font-size:0.83rem;">
-                                    <i class="pi pi-check-circle" style="margin-right:6px;"></i>
-                                    Cliente asociado: <strong>#{cajeroBean.clienteSeleccionado.nombreCompleto}</strong>
-                                    (#{cajeroBean.clienteSeleccionado.rut})
+                                              styleClass="apb-banner-success"
+                                              style="margin-top:14px;margin-bottom:0;padding:12px 14px;">
+                                    <span>
+                                        <i class="pi pi-check-circle" style="margin-right:6px;"></i>
+                                        Cliente asociado: <strong>#{cajeroBean.clienteSeleccionado.nombreCompleto}</strong>
+                                        (#{cajeroBean.clienteSeleccionado.rut})
+                                    </span>
                                 </h:panelGroup>
 
-                                <!-- Alta rapida si el RUT es valido pero no existia -->
+                                <!-- Alta rapida de cliente -->
                                 <h:panelGroup layout="block"
                                               rendered="#{cajeroBean.mostrarAltaRapidaCliente}"
-                                              style="margin-top:12px;padding:14px;border-radius:12px;background:rgba(59,130,246,0.10);border:1px solid rgba(59,130,246,0.34);">
-                                    <div style="font-size:0.82rem;font-weight:600;margin-bottom:10px;color:#bfdbfe;">
-                                        Alta rápida de cliente para RUT #{cajeroBean.rutClienteBusqueda}
+                                              styleClass="apb-banner-info">
+                                    <div style="font-size:0.92rem;font-weight:700;margin-bottom:12px;">
+                                        Registrar nuevo cliente para RUT #{cajeroBean.rutClienteBusqueda}
                                     </div>
-                                    <div class="apb-form-grid-2" style="margin-bottom:10px;">
+                                    <div class="apb-form-grid-2" style="margin-bottom:12px;">
                                         <p:inputText value="#{cajeroBean.nuevoClienteNombre}" placeholder="Nombre completo *"/>
                                         <p:inputText value="#{cajeroBean.nuevoClienteTelefono}" placeholder="Teléfono (opcional)"/>
                                     </div>
-                                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
                                         <p:inputText value="#{cajeroBean.nuevoClienteEmail}" placeholder="Correo electrónico (opcional)" style="flex:1;"/>
                                         <p:commandButton value="Crear y Asociar"
                                                          icon="pi pi-user-plus"
@@ -382,18 +376,18 @@
 
                     </div>
 
-                    <!-- COLUMNA DERECHA: TICKET REAL Y COBRO -->
+                    <!-- COLUMNA DERECHA: TICKET DE VENTA Y COBRO -->
                     <aside class="apb-glass-panel">
                         <h:form id="ticketForm">
-                            <div class="apb-section-head" style="margin-bottom:6px;">
+                            <div class="apb-section-head" style="margin-bottom:8px;">
                                 <h2 class="apb-panel-title" style="margin:0;">
                                     <i class="pi pi-shopping-cart"></i>
                                     <span>Ticket de Venta</span>
                                 </h2>
-                                <span class="apb-mini-tag tag-pos">#{cajeroBean.totalUnidades} u.</span>
+                                <span class="apb-mini-tag tag-pos">#{cajeroBean.totalUnidades} unidad(es)</span>
                             </div>
 
-                            <div style="font-size:0.77rem;color:var(--apb-text-secondary);margin-bottom:8px;">
+                            <div style="font-size:0.90rem;color:var(--apb-text-secondary);margin-bottom:10px;">
                                 Cliente:
                                 <strong style="color:var(--apb-text-primary);">
                                     #{cajeroBean.clienteSeleccionado ne null ? cajeroBean.clienteSeleccionado.nombreCompleto : 'Consumidor Final'}
@@ -403,15 +397,15 @@
                             <!-- Lista de productos en carrito -->
                             <div class="apb-ticket-list">
                                 <h:panelGroup rendered="#{empty cajeroBean.carrito}" layout="block" styleClass="apb-ticket-empty">
-                                    <i class="pi pi-shopping-cart" style="font-size:1.5rem;opacity:0.55;"></i>
-                                    <span>Escanea un código de barras o agrega productos desde la búsqueda por nombre</span>
+                                    <i class="pi pi-shopping-cart" style="font-size:1.75rem;"></i>
+                                    <span>Escanee un código de barras o presione <strong>Agregar</strong> en un producto</span>
                                 </h:panelGroup>
 
                                 <ui:repeat value="#{cajeroBean.carrito}" var="item">
                                     <div class="apb-ticket-row">
                                         <div style="min-width:0;flex:1;">
-                                            <div style="font-weight:600;font-size:0.84rem;">#{item.productoNombre}</div>
-                                            <div style="font-size:0.73rem;color:var(--apb-text-muted);">
+                                            <div style="font-weight:700;font-size:0.94rem;">#{item.productoNombre}</div>
+                                            <div style="font-size:0.82rem;color:var(--apb-text-muted);">
                                                 #{cajeroBean.formatoCLP(item.precioUnitario)} c/u
                                             </div>
                                         </div>
@@ -422,7 +416,7 @@
                                                              process="@this"
                                                              update=":ticketForm"
                                                              styleClass="apb-pf-btn-ghost apb-pf-btn-sm"/>
-                                            <strong style="min-width:22px;text-align:center;">#{item.cantidad}</strong>
+                                            <strong style="min-width:26px;text-align:center;font-size:1rem;">#{item.cantidad}</strong>
                                             <p:commandButton icon="pi pi-plus"
                                                              action="#{cajeroBean.incrementarCantidad(item)}"
                                                              process="@this"
@@ -430,12 +424,12 @@
                                                              styleClass="apb-pf-btn-ghost apb-pf-btn-sm"/>
                                         </div>
 
-                                        <strong style="color:var(--apb-primary);min-width:68px;text-align:right;font-size:0.86rem;">
+                                        <strong class="apb-text-accent" style="min-width:78px;text-align:right;font-size:0.96rem;">
                                             #{cajeroBean.formatoCLP(item.subtotal)}
                                         </strong>
 
                                         <p:commandButton icon="pi pi-trash"
-                                                         title="Quitar"
+                                                         title="Quitar producto"
                                                          action="#{cajeroBean.eliminarItem(item)}"
                                                          process="@this"
                                                          update=":ticketForm"
@@ -444,8 +438,8 @@
                                 </ui:repeat>
                             </div>
 
-                            <!-- Descuento y totales -->
-                            <div class="apb-form-grid-2" style="margin-bottom:12px;">
+                            <!-- Descuento y subtotal -->
+                            <div class="apb-form-grid-2" style="margin-bottom:16px;">
                                 <div class="apb-field-col">
                                     <label>Descuento (CLP)</label>
                                     <p:inputNumber value="#{cajeroBean.descuento}"
@@ -459,20 +453,20 @@
                                 </div>
                                 <div class="apb-field-col">
                                     <label>Subtotal</label>
-                                    <div style="height:44px;display:flex;align-items:center;padding:0 12px;border-radius:10px;background:rgba(15,26,52,0.45);border:1px solid var(--apb-border);font-weight:600;">
+                                    <div class="apb-subtle-panel" style="height:48px;padding:0 14px;display:flex;align-items:center;font-weight:700;font-size:1.02rem;">
                                         #{cajeroBean.formatoCLP(cajeroBean.subtotal)}
                                     </div>
                                 </div>
                             </div>
 
                             <div class="apb-ticket-total-box">
-                                <span style="font-size:0.86rem;font-weight:600;color:var(--apb-text-secondary);">TOTAL A PAGAR</span>
+                                <span style="font-size:0.98rem;font-weight:700;color:var(--apb-text-primary);">TOTAL A PAGAR</span>
                                 <span class="apb-ticket-total-value">#{cajeroBean.formatoCLP(cajeroBean.total)}</span>
                             </div>
 
                             <!-- Medio de pago -->
-                            <div style="font-size:0.78rem;color:var(--apb-text-secondary);margin-bottom:8px;font-weight:600;">
-                                Medio de pago
+                            <div style="font-size:0.92rem;color:var(--apb-text-primary);margin-bottom:10px;font-weight:700;">
+                                Seleccione medio de pago
                             </div>
                             <div class="apb-pay-grid">
                                 <p:commandLink action="#{cajeroBean.seleccionarMetodoPago('EFECTIVO')}"
@@ -504,14 +498,16 @@
                             <!-- Pago en efectivo + Vuelto -->
                             <h:panelGroup id="efectivoPanel" layout="block"
                                           rendered="#{cajeroBean.metodoPago eq 'EFECTIVO'}"
-                                          style="margin-bottom:14px;padding:12px;border-radius:11px;background:rgba(15,26,52,0.55);border:1px solid var(--apb-border);">
-                                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                                    <label style="font-size:0.78rem;font-weight:600;color:#cbd5e1;">Efectivo recibido (CLP)</label>
-                                    <p:commandLink value="Monto exacto"
+                                          styleClass="apb-subtle-panel"
+                                          style="margin-bottom:18px;">
+                                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                                    <label style="font-size:0.90rem;font-weight:700;color:var(--apb-text-primary);">Efectivo recibido (CLP)</label>
+                                    <p:commandLink value="Usar monto exacto"
                                                    action="#{cajeroBean.aplicarMontoExacto}"
                                                    process="@this"
                                                    update=":ticketForm"
-                                                   style="font-size:0.75rem;color:var(--apb-primary);font-weight:600;"/>
+                                                   styleClass="apb-link-action"
+                                                   style="font-size:0.86rem;"/>
                                 </div>
                                 <p:inputNumber value="#{cajeroBean.montoPagado}"
                                                symbol="$ "
@@ -521,15 +517,16 @@
                                                minValue="0">
                                     <p:ajax event="change" update="vueltoText"/>
                                 </p:inputNumber>
-                                <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:0.84rem;">
-                                    <span style="color:var(--apb-text-secondary);">Vuelto:</span>
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:1rem;">
+                                    <span style="font-weight:600;color:var(--apb-text-secondary);">Vuelto a entregar:</span>
                                     <h:outputText id="vueltoText"
                                                   value="#{cajeroBean.formatoCLP(cajeroBean.vuelto)}"
-                                                  style="font-weight:700;color:#34d399;"/>
+                                                  styleClass="apb-text-money"
+                                                  style="font-size:1.25rem;"/>
                                 </div>
                             </h:panelGroup>
 
-                            <div style="display:flex;flex-direction:column;gap:10px;">
+                            <div style="display:flex;flex-direction:column;gap:12px;">
                                 <p:commandButton value="Cobrar y Registrar Venta"
                                                  icon="pi pi-check-circle"
                                                  action="#{cajeroBean.finalizarVenta}"
@@ -537,7 +534,7 @@
                                                  process="@form"
                                                  update=":cajeroRoot :appMessages"
                                                  styleClass="apb-pf-btn"
-                                                 style="width:100%;height:48px;"/>
+                                                 style="width:100%;height:54px;font-size:1.04rem;"/>
 
                                 <p:commandButton value="Vaciar ticket"
                                                  icon="pi pi-trash"
@@ -546,7 +543,7 @@
                                                  process="@this"
                                                  update=":ticketForm"
                                                  styleClass="apb-pf-btn-ghost"
-                                                 style="width:100%;height:40px;"/>
+                                                 style="width:100%;height:44px;"/>
                             </div>
                         </h:form>
                     </aside>
@@ -558,10 +555,10 @@
                           widgetVar="dlgCerrarCaja"
                           modal="true"
                           resizable="false"
-                          width="480"
+                          width="500"
                           appendTo="@(body)">
                     <h:form id="cerrarCajaForm">
-                        <div class="apb-session-dl" style="margin-top:0;margin-bottom:16px;">
+                        <div class="apb-session-dl" style="margin-top:0;margin-bottom:18px;">
                             <div class="apb-session-cell">
                                 <span>Caja Inicial</span>
                                 <strong>#{cajeroBean.formatoCLP(cajeroBean.cajaActual.montoInicial)}</strong>
@@ -572,15 +569,15 @@
                             </div>
                             <div class="apb-session-cell">
                                 <span>Esperado Efectivo</span>
-                                <strong style="color:var(--apb-primary);">#{cajeroBean.formatoCLP(cajeroBean.cajaActual.montoEsperadoCierre)}</strong>
+                                <strong class="apb-text-accent">#{cajeroBean.formatoCLP(cajeroBean.cajaActual.montoEsperadoCierre)}</strong>
                             </div>
                             <div class="apb-session-cell">
                                 <span>Total Ventas Turno</span>
-                                <strong style="color:#34d399;">#{cajeroBean.formatoCLP(cajeroBean.cajaActual.totalVentasGeneral)}</strong>
+                                <strong class="apb-text-money">#{cajeroBean.formatoCLP(cajeroBean.cajaActual.totalVentasGeneral)}</strong>
                             </div>
                         </div>
 
-                        <div class="apb-field-col" style="margin-bottom:14px;">
+                        <div class="apb-field-col" style="margin-bottom:16px;">
                             <p:outputLabel for="montoRealCierreInput" value="Efectivo real contado al cierre (CLP)"/>
                             <p:inputNumber id="montoRealCierreInput"
                                            value="#{cajeroBean.montoRealCierre}"
@@ -592,13 +589,13 @@
                                            required="true"/>
                         </div>
 
-                        <div class="apb-field-col" style="margin-bottom:18px;">
+                        <div class="apb-field-col" style="margin-bottom:20px;">
                             <p:outputLabel for="obsCierre" value="Observación de cierre (opcional)"/>
                             <p:inputTextarea id="obsCierre" value="#{cajeroBean.observacionCierre}" rows="2"/>
                         </div>
 
-                        <div style="display:flex;justify-content:flex-end;gap:10px;">
-                            <button type="button" class="apb-cta-secondary" style="height:42px;" onclick="PF('dlgCerrarCaja').hide();">
+                        <div style="display:flex;justify-content:flex-end;gap:12px;">
+                            <button type="button" class="apb-cta-secondary" style="height:46px;" onclick="PF('dlgCerrarCaja').hide();">
                                 Cancelar
                             </button>
                             <p:commandButton value="Confirmar Cierre de Caja"
@@ -618,7 +615,7 @@
 
     </ui:define>
 
-    <!-- Libreria local WebJar html5-qrcode (EAN-13, Code-128, UPC, QR) -->
+    <!-- Libreria local WebJar html5-qrcode -->
     <ui:define name="scriptsExtra">
         <script src="#{request.contextPath}/webjars/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
     </ui:define>

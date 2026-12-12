@@ -5,14 +5,14 @@
         <div class="apb-footer-inner">
             <div class="apb-footer-left">
                 <span class="apb-footer-dot" aria-hidden="true"></span>
-                <span><strong>APB Sales Core</strong> · Maqueta v1.0 · Sistema de Ventas</span>
+                <span><strong>APB Sales</strong> · Sistema de Gestión Comercial v2.0</span>
             </div>
 
             <div class="apb-footer-right">
-                <span>PERFIL: #{sessionBean.rolCodigo}</span>
-                <span>SESIÓN: #{sessionBean.sessionUuidCorto}</span>
-                <a href="#{request.contextPath}/view/mailbox/index.hsm" style="color:var(--apb-primary);">Dashboard</a>
-                <a href="#{request.contextPath}/view/cajero/index.hsm" style="color:var(--apb-primary);">Cajero</a>
+                <span>Perfil: #{sessionBean.rolEtiqueta}</span>
+                <span>Sesión: #{sessionBean.sessionUuidCorto}</span>
+                <a href="#{request.contextPath}/view/mailbox/index.hsm">Inicio</a>
+                <a href="#{request.contextPath}/view/cajero/index.hsm">Cajero</a>
             </div>
         </div>
     </footer>

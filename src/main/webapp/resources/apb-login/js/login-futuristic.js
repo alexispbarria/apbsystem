@@ -1,33 +1,148 @@
 /**
- * APB SYSTEM - Interactividad de Pantalla de Login Futurista
- * ==========================================================
- * Script modular en JS puro (sin dependencias externas).
- * Compatible con re-renderizados AJAX de PrimeFaces.
+ * APB SALES · Interactividad de Pantalla de Login v2.0
+ * ============================================================================
+ * - Selector sincronizado Modo Claro / Modo Oscuro (localStorage: apb-theme)
+ * - Transicion fluida entre vistas: login | recovery | recovery-sent
+ * - Detector de Bloq Mayus y estado de carga AJAX compatible con PrimeFaces
  */
 (function () {
     'use strict';
 
+    var THEME_STORAGE_KEY = 'apb-theme';
     var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var MODE_LABELS = {
-        'login': { icon: 'pi-lock', text: 'Acceso Seguro' },
-        'recovery': { icon: 'pi-key', text: 'Recuperación' },
-        'recovery-sent': { icon: 'pi-check-circle', text: 'Solicitud Enviada' }
+        'login': { icon: 'pi-lock', text: 'Iniciar Sesión' },
+        'recovery': { icon: 'pi-key', text: 'Recuperar Acceso' },
+        'recovery-sent': { icon: 'pi-check-circle', text: 'Solicitud Registrada' }
     };
 
     var ApbLogin = {
 
         init: function () {
-            this.initSpotlight();
+            this.initTheme();
+            this.initGrowlCleaner();
             this.initCapsLockDetector();
-            this.initParticles();
             this.syncAriaStates('login');
         },
 
-        /**
-         * Cambia con transicion fluida entre las vistas dentro de la misma caja:
-         * 'login' | 'recovery' | 'recovery-sent'
-         */
+        initGrowlCleaner: function () {
+            var cleanContainer = function (root) {
+                if (!root || !root.querySelectorAll) {
+                    return;
+                }
+                var msgs = root.querySelectorAll('.ui-growl-message');
+                for (var i = 0; i < msgs.length; i++) {
+                    var title = msgs[i].querySelector('.ui-growl-title');
+                    var para = msgs[i].querySelector('p');
+                    if (title && para) {
+                        var t = (title.textContent || '').trim();
+                        var d = (para.textContent || '').trim();
+                        if (!d || d === t) {
+                            para.style.display = 'none';
+                        }
+                    }
+                }
+            };
+
+            var observed = [];
+            var attach = function (el) {
+                if (!el || observed.indexOf(el) !== -1) {
+                    return;
+                }
+                observed.push(el);
+                cleanContainer(el);
+                if (typeof window.MutationObserver !== 'undefined') {
+                    var obs = new window.MutationObserver(function () {
+                        cleanContainer(el);
+                    });
+                    obs.observe(el, { childList: true, subtree: true });
+                }
+            };
+
+            var existing = document.querySelectorAll('.ui-growl');
+            for (var i = 0; i < existing.length; i++) {
+                attach(existing[i]);
+            }
+
+            if (typeof window.MutationObserver !== 'undefined' && document.body) {
+                var bodyObs = new window.MutationObserver(function (mutations) {
+                    for (var m = 0; m < mutations.length; m++) {
+                        var added = mutations[m].addedNodes;
+                        for (var n = 0; n < added.length; n++) {
+                            var node = added[n];
+                            if (node && node.nodeType === 1) {
+                                if (node.classList && node.classList.contains('ui-growl')) {
+                                    attach(node);
+                                } else if (node.querySelectorAll) {
+                                    var nested = node.querySelectorAll('.ui-growl');
+                                    for (var k = 0; k < nested.length; k++) {
+                                        attach(nested[k]);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+                bodyObs.observe(document.body, { childList: true });
+            }
+        },
+
+        getTheme: function () {
+            var attr = document.documentElement.getAttribute('data-theme');
+            if (attr === 'dark' || attr === 'light') {
+                return attr;
+            }
+            try {
+                return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+            } catch (e) {
+                return 'light';
+            }
+        },
+
+        applyTheme: function (theme) {
+            var resolved = theme === 'dark' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', resolved);
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, resolved);
+            } catch (e) {
+                // Ignorar si almacenamiento local esta bloqueado
+            }
+            this.syncThemeButtons(resolved);
+        },
+
+        syncThemeButtons: function (theme) {
+            var isDark = theme === 'dark';
+            var buttons = document.querySelectorAll('.apb-login-theme-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                var btn = buttons[i];
+                btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                btn.setAttribute('title', isDark ? 'Cambiar a Modo Claro' : 'Cambiar a Modo Oscuro');
+                var icon = btn.querySelector('.apb-login-theme-icon');
+                var text = btn.querySelector('.apb-login-theme-text');
+                if (icon) {
+                    icon.className = 'apb-login-theme-icon pi ' + (isDark ? 'pi-sun' : 'pi-moon');
+                }
+                if (text) {
+                    text.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
+                }
+            }
+        },
+
+        initTheme: function () {
+            var self = this;
+            this.syncThemeButtons(this.getTheme());
+
+            document.addEventListener('click', function (e) {
+                var btn = e.target.closest('.apb-login-theme-btn');
+                if (btn) {
+                    e.preventDefault();
+                    var next = self.getTheme() === 'dark' ? 'light' : 'dark';
+                    self.applyTheme(next);
+                }
+            });
+        },
+
         switchView: function (viewName) {
             var stage = document.getElementById('apbViewsStage');
             if (!stage) {
@@ -38,7 +153,6 @@
             this.syncAriaStates(viewName);
             this.updateModeChip(viewName);
 
-            // Foco accesible tras completar la animacion
             window.setTimeout(function () {
                 if (viewName === 'login') {
                     var userInput = document.getElementById('loginForm:username');
@@ -51,7 +165,7 @@
                         recInput.focus();
                     }
                 }
-            }, 260);
+            }, 220);
         },
 
         syncAriaStates: function (activeView) {
@@ -75,9 +189,6 @@
             }
         },
 
-        /**
-         * Estado visual de carga para botones PrimeFaces
-         */
         setLoading: function (type, isLoading) {
             var btnId = type === 'recovery' ? 'recoveryForm:btnRecovery' : 'loginForm:btnLogin';
             var btn = document.getElementById(btnId);
@@ -97,7 +208,7 @@
                 }
                 btn.classList.add('is-loading');
                 if (textSpan) {
-                    textSpan.textContent = type === 'recovery' ? 'Procesando solicitud...' : 'Validando acceso...';
+                    textSpan.textContent = type === 'recovery' ? 'Enviando solicitud...' : 'Ingresando...';
                 }
                 if (iconSpan) {
                     iconSpan.className = 'ui-button-icon-right ui-icon ui-c pi pi-spinner';
@@ -113,9 +224,6 @@
             }
         },
 
-        /**
-         * Callback AJAX de PrimeFaces para Login
-         */
         handleLoginComplete: function (xhr, status, args) {
             this.setLoading('login', false);
             if (status === 'error' || (args && (args.loginFailed || args.validationFailed))) {
@@ -123,9 +231,6 @@
             }
         },
 
-        /**
-         * Callback AJAX de PrimeFaces para Recuperacion de Contrasena
-         */
         handleRecoveryComplete: function (xhr, status, args) {
             this.setLoading('recovery', false);
             if (args && args.recoverySuccess) {
@@ -135,46 +240,19 @@
             }
         },
 
-        /**
-         * Micro-animacion de sacudida sutil en caso de error
-         */
         triggerShake: function () {
             var card = document.getElementById('apbAuthCard');
             if (!card || prefersReducedMotion) {
                 return;
             }
             card.classList.remove('is-shaking');
-            void card.offsetWidth; // Reflow para reiniciar la animacion
+            void card.offsetWidth;
             card.classList.add('is-shaking');
             window.setTimeout(function () {
                 card.classList.remove('is-shaking');
-            }, 520);
+            }, 460);
         },
 
-        /**
-         * Spotlight que sigue suavemente el cursor sobre la tarjeta
-         */
-        initSpotlight: function () {
-            var card = document.getElementById('apbAuthCard');
-            if (!card || prefersReducedMotion) {
-                return;
-            }
-
-            card.addEventListener('pointermove', function (e) {
-                if (e.pointerType === 'touch') {
-                    return;
-                }
-                var rect = card.getBoundingClientRect();
-                var x = ((e.clientX - rect.left) / rect.width) * 100;
-                var y = ((e.clientY - rect.top) / rect.height) * 100;
-                card.style.setProperty('--mouse-x', x.toFixed(2) + '%');
-                card.style.setProperty('--mouse-y', y.toFixed(2) + '%');
-            });
-        },
-
-        /**
-         * Detector en vivo de Bloq Mayus (delegado para resistir updates AJAX)
-         */
         initCapsLockDetector: function () {
             var updateBadge = function (e) {
                 var target = e.target;
@@ -197,97 +275,6 @@
                     if (badge) {
                         badge.classList.remove('is-visible');
                     }
-                }
-            });
-        },
-
-        /**
-         * Red ligera de nodos de datos en Canvas (controlable con data-particles)
-         */
-        initParticles: function () {
-            var scene = document.getElementById('apbScene');
-            if (prefersReducedMotion || (scene && scene.getAttribute('data-particles') === 'false')) {
-                return;
-            }
-
-            var canvas = document.getElementById('apb-particles-canvas');
-            if (!canvas || !canvas.getContext) {
-                return;
-            }
-
-            var ctx = canvas.getContext('2d');
-            var particles = [];
-            var animId = null;
-            var width = 0;
-            var height = 0;
-
-            var resize = function () {
-                var dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = Math.floor(width * dpr);
-                canvas.height = Math.floor(height * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-                var count = Math.min(Math.max(Math.floor((width * height) / 26000), 22), 54);
-                particles = [];
-                for (var i = 0; i < count; i++) {
-                    particles.push({
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        vx: (Math.random() - 0.5) * 0.38,
-                        vy: (Math.random() - 0.5) * 0.38,
-                        r: Math.random() * 1.6 + 0.9
-                    });
-                }
-            };
-
-            var render = function () {
-                ctx.clearRect(0, 0, width, height);
-
-                for (var i = 0; i < particles.length; i++) {
-                    var p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-
-                    if (p.x < 0 || p.x > width) { p.vx *= -1; }
-                    if (p.y < 0 || p.y > height) { p.vy *= -1; }
-
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(0, 229, 255, 0.55)';
-                    ctx.fill();
-
-                    for (var j = i + 1; j < particles.length; j++) {
-                        var q = particles[j];
-                        var dx = p.x - q.x;
-                        var dy = p.y - q.y;
-                        var dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < 135) {
-                            var alpha = (1 - dist / 135) * 0.16;
-                            ctx.beginPath();
-                            ctx.moveTo(p.x, p.y);
-                            ctx.lineTo(q.x, q.y);
-                            ctx.strokeStyle = 'rgba(59, 130, 246, ' + alpha.toFixed(3) + ')';
-                            ctx.lineWidth = 1;
-                            ctx.stroke();
-                        }
-                    }
-                }
-
-                animId = window.requestAnimationFrame(render);
-            };
-
-            resize();
-            render();
-
-            window.addEventListener('resize', resize);
-            document.addEventListener('visibilitychange', function () {
-                if (document.hidden && animId) {
-                    window.cancelAnimationFrame(animId);
-                    animId = null;
-                } else if (!document.hidden && !animId) {
-                    render();
                 }
             });
         }

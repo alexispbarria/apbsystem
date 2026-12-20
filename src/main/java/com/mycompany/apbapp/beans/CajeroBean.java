@@ -167,7 +167,7 @@ public class CajeroBean implements Serializable {
             return;
         }
 
-        boolean ok = agregarProducto(prod);
+        boolean ok = agregarProductoInterno(prod);
         PrimeFaces.current().ajax().addCallbackParam("scanFound", ok);
     }
 
@@ -183,7 +183,11 @@ public class CajeroBean implements Serializable {
         buscarProductosPorNombre();
     }
 
-    public boolean agregarProducto(Productos prod) {
+    public void agregarProducto(Productos prod) {
+        agregarProductoInterno(prod);
+    }
+
+    private boolean agregarProductoInterno(Productos prod) {
         if (prod == null) {
             return false;
         }
